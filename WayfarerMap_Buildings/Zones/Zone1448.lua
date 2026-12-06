@@ -1,11 +1,11 @@
 -- Made by DevTools terrain_map/export_wayfarermap.py 1448; don't edit.
 local _, pack = ...
 pack.zones[1448] = {
-    -- Building insides (buildingTilePath .. "building" .. index .. "_" .. floor .. "_" .. look; floor "ground" or a number),
-    -- shown while the player is in the building: the picture's top left cell, its side in cells (a square), the
-    -- floors' box (where the player is inside). With more floors: rooms (each one's floor number, floor height in
-    -- world yards and floor box in cells: the floor of the highest room under the player's feet shows) and the
-    -- flight masters whose distance tells the player's height (TaxiNodes ID, world x, y, z; best first).
+    -- Building insides (buildingTilePath .. "building" .. index .. "_" .. floor .. "_" .. look; floor "ground"
+    -- or a number), shown while the player is in the building: the picture's top left cell, its side in cells (a
+    -- square), the floors' box (where the player is inside). With more floors: rooms (each one's floor number,
+    -- floor height in world yards and floor box in cells: the floor of the highest room under the player's feet
+    -- shows) and the flight masters whose distance tells the player's height (TaxiNodes ID, world x, y, z; best first).
     buildingInsides = {
         { index = 1, row = 1396, column = 1863, size = 42.666666666666664, floorTop = 1404, floorLeft = 1871, floorBottom = 1425, floorRight = 1893, rooms = { }, nodes = { } },
         { index = 2, row = 5076, column = 2252, size = 85.33333333333333, floorTop = 5084, floorLeft = 2260, floorBottom = 5127, floorRight = 2298, rooms = { }, nodes = { } },

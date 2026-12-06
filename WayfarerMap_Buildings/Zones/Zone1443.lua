@@ -1,11 +1,11 @@
 -- Made by DevTools terrain_map/export_wayfarermap.py 1443; don't edit.
 local _, pack = ...
 pack.zones[1443] = {
-    -- Building insides (buildingTilePath .. "building" .. index .. "_" .. floor .. "_" .. look; floor "ground" or a number),
-    -- shown while the player is in the building: the picture's top left cell, its side in cells (a square), the
-    -- floors' box (where the player is inside). With more floors: rooms (each one's floor number, floor height in
-    -- world yards and floor box in cells: the floor of the highest room under the player's feet shows) and the
-    -- flight masters whose distance tells the player's height (TaxiNodes ID, world x, y, z; best first).
+    -- Building insides (buildingTilePath .. "building" .. index .. "_" .. floor .. "_" .. look; floor "ground"
+    -- or a number), shown while the player is in the building: the picture's top left cell, its side in cells (a
+    -- square), the floors' box (where the player is inside). With more floors: rooms (each one's floor number,
+    -- floor height in world yards and floor box in cells: the floor of the highest room under the player's feet
+    -- shows) and the flight masters whose distance tells the player's height (TaxiNodes ID, world x, y, z; best first).
     buildingInsides = {
         { index = 1, row = 2909, column = 1756, size = 85.33333333333333, floorTop = 2917, floorLeft = 1764, floorBottom = 2958, floorRight = 1808, rooms = { }, nodes = { } },
         { index = 2, row = 1477, column = 3285, size = 170.66666666666666, floorTop = 1485, floorLeft = 3293, floorBottom = 1556, floorRight = 3382, rooms = { { floor = 1, height = 132.4, top = 1485.5, left = 3293.1, bottom = 1556.0, right = 3364.9 }, { floor = 2, height = 141.7, top = 1525.4, left = 3351.6, bottom = 1546.0, right = 3381.7 }, { floor = 2, height = 143.1, top = 1505.1, left = 3336.3, bottom = 1555.4, right = 3362.0 }, }, nodes = { horde = { { id = 559, x = 5283.19, y = -3306.70, z = 1658.93 }, { id = 3242, x = 4393.52, y = -2836.35, z = 1108.13 }, { id = 38, x = -1767.64, y = 3263.89, z = 4.94 }, }, alliance = { { id = 559, x = 5283.19, y = -3306.70, z = 1658.93 }, { id = 3242, x = 4393.52, y = -2836.35, z = 1108.13 }, { id = 37, x = 139.24, y = 1325.82, z = 193.50 }, }, } },

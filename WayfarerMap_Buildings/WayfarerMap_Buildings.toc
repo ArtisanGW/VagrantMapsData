@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Wayfarer Map: Buildings
+## Title: Wayfarer Map Buildings
 ## Notes: The insides of buildings and their floors, shown while you are in one. Needs Wayfarer Map.
 ## Author: Artisan
 ## Version: @project-version@

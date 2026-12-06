@@ -1,11 +1,11 @@
 -- Made by DevTools terrain_map/export_wayfarermap.py 1440; don't edit.
 local _, pack = ...
 pack.zones[1440] = {
-    -- Building insides (buildingTilePath .. "building" .. index .. "_" .. floor .. "_" .. look; floor "ground" or a number),
-    -- shown while the player is in the building: the picture's top left cell, its side in cells (a square), the
-    -- floors' box (where the player is inside). With more floors: rooms (each one's floor number, floor height in
-    -- world yards and floor box in cells: the floor of the highest room under the player's feet shows) and the
-    -- flight masters whose distance tells the player's height (TaxiNodes ID, world x, y, z; best first).
+    -- Building insides (buildingTilePath .. "building" .. index .. "_" .. floor .. "_" .. look; floor "ground"
+    -- or a number), shown while the player is in the building: the picture's top left cell, its side in cells (a
+    -- square), the floors' box (where the player is inside). With more floors: rooms (each one's floor number,
+    -- floor height in world yards and floor box in cells: the floor of the highest room under the player's feet
+    -- shows) and the flight masters whose distance tells the player's height (TaxiNodes ID, world x, y, z; best first).
     buildingInsides = {
         { index = 1, row = 2813, column = 795, size = 42.666666666666664, floorTop = 2821, floorLeft = 803, floorBottom = 2843, floorRight = 827, rooms = { }, nodes = { } },
         { index = 2, row = 2774, column = 1678, size = 42.666666666666664, floorTop = 2782, floorLeft = 1686, floorBottom = 2804, floorRight = 1707, rooms = { }, nodes = { } },
@@ -26,7 +26,7 @@ pack.zones[1440] = {
         { index = 17, row = 3257, column = 5509, size = 42.666666666666664, floorTop = 3265, floorLeft = 5517, floorBottom = 3289, floorRight = 5542, rooms = { }, nodes = { } },
         { index = 18, row = 3357, column = 5597, size = 42.666666666666664, floorTop = 3365, floorLeft = 5605, floorBottom = 3383, floorRight = 5622, rooms = { }, nodes = { } },
         { index = 19, row = 3364, column = 5498, size = 42.666666666666664, floorTop = 3372, floorLeft = 5506, floorBottom = 3390, floorRight = 5522, rooms = { }, nodes = { } },
-        { index = 20, row = 3246, column = 5570, size = 85.33333333333333, floorTop = 3254, floorLeft = 5578, floorBottom = 3300, floorRight = 5625, rooms = { { floor = 1, height = 103.6, top = 3254.2, left = 5578.9, bottom = 3299.7, right = 5624.2 }, { floor = 2, height = 128.1, top = 3264.6, left = 5590.3, bottom = 3290.1, right = 5615.1 }, }, nodes = { horde = { { id = 559, x = 5283.19, y = -3306.70, z = 1658.93 }, { id = 3242, x = 4393.52, y = -2836.35, z = 1108.13 }, { id = 53, x = 6813.06, y = -4611.12, z = 710.67 }, }, alliance = { { id = 559, x = 5283.19, y = -3306.70, z = 1658.93 }, { id = 3242, x = 4393.52, y = -2836.35, z = 1108.13 }, { id = 52, x = 6799.24, y = -4742.44, z = 701.50 }, }, } },
+        { index = 20, row = 3246, column = 5570, size = 85.33333333333333, floorTop = 3254, floorLeft = 5578, floorBottom = 3300, floorRight = 5625, rooms = { }, nodes = { } },
         { index = 21, row = 3607, column = 5369, size = 42.666666666666664, floorTop = 3615, floorLeft = 5377, floorBottom = 3631, floorRight = 5395, rooms = { }, nodes = { } },
         { index = 22, row = 4567, column = 5206, size = 42.666666666666664, floorTop = 4575, floorLeft = 5214, floorBottom = 4592, floorRight = 5232, rooms = { }, nodes = { } },
         { index = 23, row = 4586, column = 5154, size = 42.666666666666664, floorTop = 4594, floorLeft = 5162, floorBottom = 4612, floorRight = 5179, rooms = { }, nodes = { } },
