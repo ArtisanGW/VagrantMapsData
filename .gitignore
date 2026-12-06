@@ -1,0 +1,3 @@
+# Never in git: the pictures (built by DevTools terrain_map, released as zips by tools/release_packs.sh)
+*.blp
+*.tga
