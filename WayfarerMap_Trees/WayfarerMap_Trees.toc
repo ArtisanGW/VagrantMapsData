@@ -1,0 +1,59 @@
+## Interface: 16001
+## Title: Wayfarer Map Colored Trees
+## Notes: Every tree in its own colors: autumn, gold, pine, dead and burnt trees. Needs Wayfarer Map.
+## Author: Artisan
+## Version: @project-version@
+## Category: Unreleased Map
+
+Pack.lua
+Zones/Zone1411.lua
+Zones/Zone1412.lua
+Zones/Zone1413.lua
+Zones/Zone1416.lua
+Zones/Zone1417.lua
+Zones/Zone1418.lua
+Zones/Zone1419.lua
+Zones/Zone1420.lua
+Zones/Zone1421.lua
+Zones/Zone1422.lua
+Zones/Zone1423.lua
+Zones/Zone1424.lua
+Zones/Zone1425.lua
+Zones/Zone1426.lua
+Zones/Zone1427.lua
+Zones/Zone1428.lua
+Zones/Zone1429.lua
+Zones/Zone1430.lua
+Zones/Zone1431.lua
+Zones/Zone1432.lua
+Zones/Zone1433.lua
+Zones/Zone1434.lua
+Zones/Zone1435.lua
+Zones/Zone1436.lua
+Zones/Zone1437.lua
+Zones/Zone1438.lua
+Zones/Zone1439.lua
+Zones/Zone1440.lua
+Zones/Zone1441.lua
+Zones/Zone1442.lua
+Zones/Zone1443.lua
+Zones/Zone1444.lua
+Zones/Zone1445.lua
+Zones/Zone1446.lua
+Zones/Zone1447.lua
+Zones/Zone1448.lua
+Zones/Zone1449.lua
+Zones/Zone1450.lua
+Zones/Zone1451.lua
+Zones/Zone1452.lua
+Zones/Zone1453.lua
+Zones/Zone1454.lua
+Zones/Zone1455.lua
+Zones/Zone1456.lua
+Zones/Zone1457.lua
+Zones/Zone1458.lua
+Zones/Zone2482.lua
+Zones/Zone2521.lua
+Zones/Zone2548.lua
+Zones/Zone2652.lua
+Zones/Zone2665.lua

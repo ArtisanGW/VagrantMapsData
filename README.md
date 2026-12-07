@@ -8,6 +8,7 @@ to the addon's code doesn't mean downloading the pictures again:
 - `WayfarerMap_Buildings`: building insides and floors
 - `WayfarerMap_Wireframe`: the wireframe map's outlines
 - `WayfarerMap_Climb`: climb paths
+- `WayfarerMap_Trees`: colored trees (optional): the Data pack's tiles with each tree in its own colors
 
 Everything here is made by DevTools `terrain_map` (`export_wayfarermap.py <uiMapID>`, `dev/export_all.py`;
 `wayfarermap_packs.py` holds the layout and the format version). Don't edit by hand.
