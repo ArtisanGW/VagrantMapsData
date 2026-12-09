@@ -15,3 +15,5 @@ Everything here is made by DevTools `terrain_map` (`export_vagrantmaps.py <uiMap
 
 Only the Lua and tocs are in git. The `.blp` pictures in each `Media/` folder are never committed: they come
 from the export.
+
+All rights reserved: see `LICENSE`.
