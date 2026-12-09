@@ -69,6 +69,12 @@ bundle and site, the first that exists:
 
 The dry run prints the file name each bundle would use, or `none found`.
 
+CurseForge limit (measured 2026-12-09): its upload API cuts a request after about 2 to 2.5 minutes, whatever
+its size (a slow 60 MB upload got Cloudflare's 524 after 128 s; the 411 MB Data zip was cut after 207 MB in
+154 s). A zip must arrive in that time: at 1.35 MB/s that is about 170 MB. The script then stops with
+"the site closed the connection after ... with no answer" or "CurseForge refused ... (524)"; nothing is
+left on the project.
+
 Tests (no pictures needed): `tests/run_tests.sh`.
 
 All rights reserved: see `LICENSE`.
