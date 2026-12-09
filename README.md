@@ -61,7 +61,13 @@ goes with); that file is the changelog shown on both sites. A real run needs eve
 A zip holds its addon folders at the top, each toc at the release version, the tracked Lua and tocs plus the
 `Media/*.blp` pictures. Backups (`*.bak-*`) and `.tga` files never go in.
 
-API tokens: one file per site in `/var/home/artisan/.config/apiKeys/` (`curseforge`, `wago`); never printed.
+API tokens: files in `/var/home/artisan/.config/apiKeys/` (token only, mode 600); never printed. For each
+bundle and site, the first that exists:
+
+- `<site>_<bundle name, first letter lowercased>`: `curseforge_vagrantMapsData`, `wago_vagrantMapsExtras`
+- `<site>`: `curseforge`, `wago`
+
+The dry run prints the file name each bundle would use, or `none found`.
 
 Tests (no pictures needed): `tests/run_tests.sh`.
 

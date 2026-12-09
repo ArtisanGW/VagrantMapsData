@@ -114,7 +114,39 @@ class DryRunTests(FixtureCase):
                           "VagrantMaps_Data.zip", "VagrantMaps_Caves.zip", "VagrantMaps_Climb.zip"})
         self.assertIn("gh release create v1.2.3 --repo Someone/Packs", printed)
         self.assertIn("before a real upload: no CurseForge project id for VagrantMapsData", printed)
-        self.assertIn("before a real upload: no Wago API token", printed)
+        self.assertIn("before a real upload: no Wago API token for VagrantMapsData "
+                      "(wago_vagrantMapsData or wago in ", printed)
+        self.assertIn("token file: none found", printed)
+        self.assertNotIn("token file: wago", printed)
+
+    def test_token_file_of_the_bundle_comes_before_the_site_file(self):
+        write(self.keys / "curseforge", "site-secret\n")
+        write(self.keys / "curseforge_vagrantMapsData", "data-secret\n")
+        write(self.keys / "wago", "wago-secret\n")
+        self.assertEqual(release_packs.read_token(self.keys, "curseforge", "VagrantMapsData"),
+                         ("curseforge_vagrantMapsData", "data-secret"))
+        self.assertEqual(release_packs.read_token(self.keys, "curseforge", "VagrantMapsExtras"),
+                         ("curseforge", "site-secret"))
+        self.assertEqual(release_packs.read_token(self.keys, "wago", "VagrantMapsExtras"), ("wago", "wago-secret"))
+
+    def test_no_token_file(self):
+        write(self.keys / "wago_vagrantMapsData", "\n")
+        self.assertEqual(release_packs.read_token(self.keys, "wago", "VagrantMapsData"), (None, None))
+        self.assertEqual(release_packs.read_token(self.keys, "curseforge", "VagrantMapsData"), (None, None))
+
+    def test_dry_run_names_each_token_file_and_never_the_token(self):
+        write(self.keys / "curseforge_vagrantMapsData", "data-secret\n")
+        write(self.keys / "wago", "wago-secret\n")
+        code, printed = self.run_tool("--no-github")
+        self.assertEqual(code, 0, printed)
+        data, extras = printed.split("\nVagrantMapsExtras:")
+        self.assertIn("token file: curseforge_vagrantMapsData\n", data)
+        self.assertIn("token file: wago\n", data)
+        self.assertIn("token file: none found\n", extras)
+        self.assertIn("no CurseForge API token for VagrantMapsExtras "
+                      "(curseforge_vagrantMapsExtras or curseforge in ", extras)
+        self.assertIn("token file: wago\n", extras)
+        self.assertNotIn("secret", printed)
 
     def test_bundle_zip_layout(self):
         self.run_tool("--no-github")

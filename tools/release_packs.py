@@ -96,12 +96,22 @@ def is_backup(relative_path):
     return any(BACKUP_MARK in part for part in pathlib.PurePosixPath(relative_path).parts)
 
 
-def read_token(keys_folder, service):
-    """The service's API token (one file per service), or None. Never printed."""
-    token_file = pathlib.Path(keys_folder) / service
-    if not token_file.is_file():
-        return None
-    return token_file.read_text().strip() or None
+def token_file_names(site, bundle_name):
+    """Where a bundle's API token is looked for, in order: its own file (curseforge_vagrantMapsData), then
+    the site's (curseforge)."""
+    return [f"{site}_{bundle_name[:1].lower()}{bundle_name[1:]}", site]
+
+
+def read_token(keys_folder, site, bundle_name):
+    """(file name, token) of the first of the bundle's token files that holds a token, or (None, None).
+    The token is never printed."""
+    for file_name in token_file_names(site, bundle_name):
+        token_file = pathlib.Path(keys_folder) / file_name
+        if token_file.is_file():
+            token = token_file.read_text().strip()
+            if token:
+                return file_name, token
+    return None, None
 
 
 # ---------------------------------------------------------------- config
@@ -558,12 +568,13 @@ def site_plans(config, options, bundle_name, interfaces, dependencies, version, 
             continue
         bundle = bundles[bundle_name]
         check_dependencies(f"{site} bundle {bundle_name}", dependencies, folders_installed_with(bundles, bundle_name))
-        token = read_token(options.keys, site)
+        token_file, token = read_token(options.keys, site, bundle_name)
         blockers = []
         if not bundle["project_id"]:
             blockers.append(f"no {SITE_TITLES[site]} project id for {bundle_name} in release_bundles.json")
         if not token:
-            blockers.append(f"no {SITE_TITLES[site]} API token ({options.keys}/{site})")
+            blockers.append(f"no {SITE_TITLES[site]} API token for {bundle_name} "
+                            f"({' or '.join(token_file_names(site, bundle_name))} in {options.keys})")
         if site == "curseforge":
             game_version_ids = None
             if token and not options.offline:
@@ -580,7 +591,8 @@ def site_plans(config, options, bundle_name, interfaces, dependencies, version, 
                 # Wago's upload API takes no relations: they are set on the project's page.
                 summary += "; on its Wago page, set as required: " + ", ".join(
                     bundles[required]["title"] for required in bundle["requires"])
-        plans.append({"site": site, "project_id": bundle["project_id"], "token": token, "metadata": metadata,
+        plans.append({"site": site, "project_id": bundle["project_id"], "token": token, "token_file": token_file,
+                      "metadata": metadata,
                       "summary": summary, "blockers": blockers})
     return plans
 
@@ -597,6 +609,7 @@ def release_bundle(config, options, data_root, output, bundle_name, folders, ver
     if not options.upload:
         for plan in plans:
             print(f"  would upload to {SITE_TITLES[plan['site']]} project {plan['project_id'] or '(none yet)'}: {plan['summary']}")
+            print(f"    token file: {plan['token_file'] or 'none found'}")
             for blocker in plan["blockers"]:
                 print(f"    before a real upload: {blocker}")
         return
