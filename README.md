@@ -10,10 +10,59 @@ to the addon's code doesn't mean downloading the pictures again:
 - `VagrantMaps_Climb`: climb paths
 - `VagrantMaps_Trees`: colored trees (optional): the Data pack's tiles with each tree in its own colors
 
+Every pack but Data has `## Dependencies: VagrantMaps_Data` (not `VagrantMaps`, which names the packs in its
+`OptionalDeps`: that would be a circle).
+
+## Download
+
+| | CurseForge | Wago | GitHub |
+|---|---|---|---|
+| Vagrant Maps (the addon) | [project 1863043](https://www.curseforge.com/projects/1863043) | [RNL4yDNo](https://addons.wago.io/addons/RNL4yDNo) | [releases](https://github.com/ArtisanGW/VagrantMaps/releases) |
+| Vagrant Maps Data (needed) | to come | [v63QmLGb](https://addons.wago.io/addons/v63QmLGb) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): `VagrantMaps_Data.zip` |
+| Vagrant Maps Extras (caves, buildings, climb paths, colored trees, wireframe) | to come | to come | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
+
+From GitHub: unzip each zip into `Interface/AddOns`.
+
+## Where the packs come from
+
 Everything here is made by DevTools `terrain_map` (`export_vagrantmaps.py <uiMapID>`, `dev/export_all.py`;
 `vagrantmaps_packs.py` holds the layout and the format version). Don't edit by hand.
 
 Only the Lua and tocs are in git. The `.blp` pictures in each `Media/` folder are never committed: they come
 from the export.
+
+## Releasing
+
+The pictures are not in git, so GitHub Actions can't build the packs' zips: `tools/release_packs.sh` does it on
+the computer that has them. (Vagrant Maps itself, code only, is released by its own repository's workflow when
+its version tag is pushed.)
+
+- `tools/release_packs.sh`: dry run. Builds and checks every zip in `.release/`, prints each size and what
+  would be uploaded. Nothing leaves the computer.
+- `tools/release_packs.sh --upload`: uploads the bundles to CurseForge and Wago
+- `tools/release_packs.sh --github-release`: makes this repository's GitHub release `v<version>`, one zip
+  per pack (GitHub takes 2 GB per file at most; the script checks)
+- `--bundle <name>`, `--site curseforge|wago`: only that bundle or site; `--no-bundles`, `--no-github`: skip
+  one kind of zip; `--version`; `--help`
+
+The version is the newest `## Major.Minor.Patch` of `CHANGELOG.md` (the same as the Vagrant Maps release it
+goes with); that file is the changelog shown on both sites. A real run needs everything committed and pushed.
+
+`tools/release_bundles.json` says what goes where:
+
+- `sites`: for `curseforge` and for `wago`, its bundles: bundle name -> pack `folders` -> that site's
+  `project_id`. Every pack folder is in exactly one bundle per site. To split a bundle (one project per
+  pack), replace it by one bundle per folder, each with its own project id: nothing else changes.
+- `requires`: the bundles (same site) a bundle needs. The tocs' `## Dependencies` must come with them, and on
+  CurseForge they become required relations (by `slug`); `extra_relations` adds projects released elsewhere
+  (Vagrant Maps itself). Wago's upload takes no relations: set them on the project's page.
+- `github`: the repository and the folders zipped one by one for its release
+
+A zip holds its addon folders at the top, each toc at the release version, the tracked Lua and tocs plus the
+`Media/*.blp` pictures. Backups (`*.bak-*`) and `.tga` files never go in.
+
+API tokens: one file per site in `/var/home/artisan/.config/apiKeys/` (`curseforge`, `wago`); never printed.
+
+Tests (no pictures needed): `tests/run_tests.sh`.
 
 All rights reserved: see `LICENSE`.

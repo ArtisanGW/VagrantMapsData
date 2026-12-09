@@ -1,3 +1,8 @@
 # Never in git: the pictures (built by DevTools terrain_map, released as zips by tools/release_packs.sh)
 *.blp
 *.tga
+# The release zips (tools/release_packs.sh)
+.release/
+# Backups of a pack file or folder before a change
+*.bak-*
+__pycache__/

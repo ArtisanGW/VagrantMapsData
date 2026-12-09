@@ -1,9 +1,10 @@
 ## Interface: 16001
-## Title: Vagrant Maps: Climb paths
+## Title: Vagrant Maps Climb Paths
 ## Notes: The climb path lines over the walk map. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Unreleased Map
+## Dependencies: VagrantMaps_Data
 
 Pack.lua
 Zones/Zone1411.lua

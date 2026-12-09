@@ -1,9 +1,10 @@
 ## Interface: 16001
-## Title: Vagrant Maps: Wireframe
+## Title: Vagrant Maps Wireframe
 ## Notes: The outlines for the wireframe map. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Unreleased Map
+## Dependencies: VagrantMaps_Data
 
 Pack.lua
 Zones/Zone1411.lua

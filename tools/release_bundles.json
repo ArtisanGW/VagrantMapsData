@@ -1,0 +1,70 @@
+{
+  "changelog": "CHANGELOG.md",
+  "game_by_interface_thousands": {
+    "16": { "curseforge_game_version_type_id": 88568, "wago_flavor": "forever" }
+  },
+  "sites": {
+    "curseforge": {
+      "bundles": {
+        "VagrantMapsData": {
+          "title": "Vagrant Maps Data",
+          "folders": ["VagrantMaps_Data"],
+          "project_id": null,
+          "slug": "vagrant-maps-data",
+          "requires": [],
+          "extra_relations": []
+        },
+        "VagrantMapsExtras": {
+          "title": "Vagrant Maps Extras",
+          "folders": [
+            "VagrantMaps_Caves",
+            "VagrantMaps_Buildings",
+            "VagrantMaps_Climb",
+            "VagrantMaps_Trees",
+            "VagrantMaps_Wireframe"
+          ],
+          "project_id": null,
+          "slug": "vagrant-maps-extras",
+          "requires": ["VagrantMapsData"],
+          "extra_relations": [{ "slug": "vagrant-maps", "type": "requiredDependency" }]
+        }
+      }
+    },
+    "wago": {
+      "bundles": {
+        "VagrantMapsData": {
+          "title": "Vagrant Maps Data",
+          "folders": ["VagrantMaps_Data"],
+          "project_id": "v63QmLGb",
+          "requires": []
+        },
+        "VagrantMapsExtras": {
+          "title": "Vagrant Maps Extras",
+          "folders": [
+            "VagrantMaps_Caves",
+            "VagrantMaps_Buildings",
+            "VagrantMaps_Climb",
+            "VagrantMaps_Trees",
+            "VagrantMaps_Wireframe"
+          ],
+          "project_id": null,
+          "requires": ["VagrantMapsData"]
+        }
+      }
+    }
+  },
+  "github": {
+    "repository": "ArtisanGW/VagrantMapsData",
+    "addon_repository": "ArtisanGW/VagrantMaps",
+    "title": "Vagrant Maps packs",
+    "folders": [
+      "VagrantMaps_Data",
+      "VagrantMaps_Caves",
+      "VagrantMaps_Buildings",
+      "VagrantMaps_Climb",
+      "VagrantMaps_Trees",
+      "VagrantMaps_Wireframe"
+    ],
+    "asset_size_limit_bytes": 2147483648
+  }
+}

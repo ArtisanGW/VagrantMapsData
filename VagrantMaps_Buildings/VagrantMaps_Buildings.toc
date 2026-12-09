@@ -4,6 +4,7 @@
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Unreleased Map
+## Dependencies: VagrantMaps_Data
 
 Pack.lua
 Zones/Zone1411.lua

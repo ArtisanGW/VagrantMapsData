@@ -1,9 +1,10 @@
 ## Interface: 16001
-## Title: Vagrant Maps: Caves
+## Title: Vagrant Maps Caves
 ## Notes: The insides of caves, shown while you are in one. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Unreleased Map
+## Dependencies: VagrantMaps_Data
 
 Pack.lua
 Zones/Zone1411.lua

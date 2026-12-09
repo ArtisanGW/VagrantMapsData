@@ -1,0 +1,283 @@
+"""Tests of tools/release_packs.py: the config's rules and the zips' layout, on a tiny made-up packs
+repository (no real pictures needed). Run with tests/run_tests.sh."""
+import contextlib
+import http.server
+import importlib.util
+import io
+import json
+import pathlib
+import subprocess
+import tempfile
+import threading
+import unittest
+import zipfile
+
+REPOSITORY = pathlib.Path(__file__).resolve().parents[1]
+specification = importlib.util.spec_from_file_location("release_packs", REPOSITORY / "tools" / "release_packs.py")
+release_packs = importlib.util.module_from_spec(specification)
+specification.loader.exec_module(release_packs)
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def make_pack(root, name, dependencies=None):
+    folder = root / f"VagrantMaps_{name}"
+    toc = "## Interface: 16001\n## Title: Vagrant Maps " + name + "\n## Version: @project-version@\n"
+    if dependencies:
+        toc += f"## Dependencies: {dependencies}\n"
+    write(folder / f"VagrantMaps_{name}.toc", toc + "\nPack.lua\nZones/Zone1.lua\n")
+    write(folder / "Pack.lua", "local _, pack = ...\n")
+    write(folder / "Zones" / "Zone1.lua", "local _, pack = ...\n")
+    # Never in git (.gitignore), like the real pictures.
+    write(folder / "Media" / "Zone1_0_0.blp", "BLP2" + name * 50)
+    # What must stay out of every zip.
+    write(folder / "Media" / "Zone1_0_0.tga", "tga")
+    write(folder / "Media.bak-old" / "Zone1_0_0.blp", "old")
+    write(folder / "Zones" / "Zone1.lua.bak-old", "old")
+
+
+def fixture_config(extras_requires=("VagrantMapsData",)):
+    def site(with_slug):
+        data = {"title": "Vagrant Maps Data", "folders": ["VagrantMaps_Data"], "project_id": None, "requires": []}
+        extras = {"title": "Vagrant Maps Extras", "folders": ["VagrantMaps_Caves", "VagrantMaps_Climb"],
+                  "project_id": None, "requires": list(extras_requires)}
+        if with_slug:
+            data.update(slug="vagrant-maps-data", extra_relations=[])
+            extras.update(slug="vagrant-maps-extras",
+                          extra_relations=[{"slug": "vagrant-maps", "type": "requiredDependency"}])
+        return {"bundles": {"VagrantMapsData": data, "VagrantMapsExtras": extras}}
+    return {
+        "changelog": "CHANGELOG.md",
+        "game_by_interface_thousands": {"16": {"curseforge_game_version_type_id": 88568, "wago_flavor": "forever"}},
+        "sites": {"curseforge": site(True), "wago": site(False)},
+        "github": {"repository": "Someone/Packs", "addon_repository": "Someone/Addon", "title": "Packs",
+                   "folders": ["VagrantMaps_Data", "VagrantMaps_Caves", "VagrantMaps_Climb"],
+                   "asset_size_limit_bytes": 2147483648},
+    }
+
+
+class FixtureCase(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = pathlib.Path(temporary.name) / "Packs"
+        make_pack(self.root, "Data")
+        make_pack(self.root, "Caves", "VagrantMaps_Data")
+        make_pack(self.root, "Climb", "VagrantMaps_Data")
+        write(self.root / ".gitignore", "*.blp\n*.tga\n.release/\n")
+        write(self.root / "CHANGELOG.md", "# Packs\n\n## 1.2.3\n\n- Something\n")
+        self.config_path = self.root / "tools" / "release_bundles.json"
+        self.write_config(fixture_config())
+        for command in (["init", "-q"], ["add", "-A"],
+                        ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-q", "-m", "Fixture"]):
+            subprocess.run(["git", "-C", str(self.root), *command], check=True)
+        self.keys = self.root / "no_keys"
+        self.output = self.root / ".release"
+
+    def write_config(self, config):
+        write(self.config_path, json.dumps(config))
+
+    def run_tool(self, *arguments):
+        """Runs main() offline on the fixture; returns (exit code, what it printed)."""
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed), contextlib.redirect_stderr(printed):
+            code = release_packs.main(["--offline", "--config", str(self.config_path), "--data-root", str(self.root),
+                                       "--keys", str(self.keys), "--output", str(self.output), *arguments])
+        return code, printed.getvalue()
+
+    def zip_names(self, file_name):
+        with zipfile.ZipFile(self.output / file_name) as archive:
+            return set(archive.namelist())
+
+
+class DryRunTests(FixtureCase):
+    def test_dry_run_builds_every_zip_and_uploads_nothing(self):
+        def refuse(*_arguments, **_named):
+            raise AssertionError("a dry run must not upload")
+        original_post, original_run = release_packs.post_zip, subprocess.run
+
+        def run_but_not_gh(command, *arguments, **named):
+            self.assertNotEqual(command[0], "gh", "a dry run must not make a GitHub release")
+            return original_run(command, *arguments, **named)
+        release_packs.post_zip = refuse
+        subprocess.run = run_but_not_gh
+        self.addCleanup(setattr, release_packs, "post_zip", original_post)
+        self.addCleanup(setattr, subprocess, "run", original_run)
+        code, printed = self.run_tool()
+        self.assertEqual(code, 0, printed)
+        self.assertIn("dry run", printed)
+        self.assertEqual({path.name for path in self.output.glob("*.zip")},
+                         {"VagrantMapsData-1.2.3.zip", "VagrantMapsExtras-1.2.3.zip",
+                          "VagrantMaps_Data.zip", "VagrantMaps_Caves.zip", "VagrantMaps_Climb.zip"})
+        self.assertIn("gh release create v1.2.3 --repo Someone/Packs", printed)
+        self.assertIn("before a real upload: no CurseForge project id for VagrantMapsData", printed)
+        self.assertIn("before a real upload: no Wago API token", printed)
+
+    def test_bundle_zip_layout(self):
+        self.run_tool("--no-github")
+        self.assertEqual(self.zip_names("VagrantMapsExtras-1.2.3.zip"), {
+            "VagrantMaps_Caves/VagrantMaps_Caves.toc", "VagrantMaps_Caves/Pack.lua",
+            "VagrantMaps_Caves/Zones/Zone1.lua", "VagrantMaps_Caves/Media/Zone1_0_0.blp",
+            "VagrantMaps_Climb/VagrantMaps_Climb.toc", "VagrantMaps_Climb/Pack.lua",
+            "VagrantMaps_Climb/Zones/Zone1.lua", "VagrantMaps_Climb/Media/Zone1_0_0.blp"})
+        with zipfile.ZipFile(self.output / "VagrantMapsData-1.2.3.zip") as archive:
+            toc = archive.read("VagrantMaps_Data/VagrantMaps_Data.toc").decode()
+        self.assertIn("## Version: 1.2.3\n", toc)
+        self.assertNotIn("@project-version@", toc)
+
+    def test_github_zip_is_one_addon_folder(self):
+        self.run_tool("--no-bundles")
+        self.assertEqual(self.zip_names("VagrantMaps_Caves.zip"), {
+            "VagrantMaps_Caves/VagrantMaps_Caves.toc", "VagrantMaps_Caves/Pack.lua",
+            "VagrantMaps_Caves/Zones/Zone1.lua", "VagrantMaps_Caves/Media/Zone1_0_0.blp"})
+        notes = (self.output / "github_release_notes.md").read_text()
+        self.assertIn("https://github.com/Someone/Addon/releases/tag/v1.2.3", notes)
+        # No project exists yet in the fixture: no link is made up.
+        self.assertNotIn("curseforge.com", notes)
+        self.assertNotIn("wago.io", notes)
+
+    def test_split_per_pack_is_only_a_config_edit(self):
+        config = fixture_config()
+        bundles = config["sites"]["wago"]["bundles"]
+        del bundles["VagrantMapsExtras"]
+        for name in ("Caves", "Climb"):
+            bundles[f"VagrantMaps{name}"] = {"title": name, "folders": [f"VagrantMaps_{name}"],
+                                              "project_id": None, "requires": ["VagrantMapsData"]}
+        self.write_config(config)
+        code, printed = self.run_tool("--no-github")
+        self.assertEqual(code, 0, printed)
+        self.assertEqual({path.name for path in self.output.glob("*.zip")},
+                         {"VagrantMapsData-1.2.3.zip", "VagrantMapsExtras-1.2.3.zip",
+                          "VagrantMapsCaves-1.2.3.zip", "VagrantMapsClimb-1.2.3.zip"})
+        self.assertEqual({name.split("/")[0] for name in self.zip_names("VagrantMapsCaves-1.2.3.zip")},
+                         {"VagrantMaps_Caves"})
+        self.assertIn("on its Wago page, set as required: Vagrant Maps Data", printed)
+
+    def test_pack_without_pictures_is_refused(self):
+        (self.root / "VagrantMaps_Climb" / "Media" / "Zone1_0_0.blp").unlink()
+        code, printed = self.run_tool("--no-github")
+        self.assertEqual(code, 1)
+        self.assertIn("VagrantMaps_Climb: no pictures", printed)
+
+    def test_real_upload_needs_a_pushed_commit(self):
+        code, printed = self.run_tool("--no-bundles", "--github-release")
+        self.assertEqual(code, 1)
+        self.assertIn("the current commit is not pushed", printed)
+        self.assertFalse(list(self.output.glob("*.zip")))
+
+
+class ConfigRuleTests(FixtureCase):
+    def test_pack_folder_in_no_bundle(self):
+        config = fixture_config()
+        config["sites"]["wago"]["bundles"]["VagrantMapsExtras"]["folders"].remove("VagrantMaps_Climb")
+        self.write_config(config)
+        code, printed = self.run_tool()
+        self.assertEqual(code, 1)
+        self.assertIn("wago: pack folder VagrantMaps_Climb is in no bundle", printed)
+        self.assertIn("other folders than the bundle of that name", printed)
+
+    def test_toc_dependency_must_come_with_the_project(self):
+        self.write_config(fixture_config(extras_requires=()))
+        code, printed = self.run_tool("--no-github")
+        self.assertEqual(code, 1)
+        self.assertIn("the tocs depend on VagrantMaps_Data", printed)
+
+    def test_unknown_bundle_argument(self):
+        code, printed = self.run_tool("--bundle", "Nothing")
+        self.assertEqual(code, 1)
+
+
+class RealConfigTests(unittest.TestCase):
+    """The real release_bundles.json against this repository's tocs (they are in git; the pictures are not)."""
+
+    def setUp(self):
+        self.config = release_packs.load_config(release_packs.DEFAULT_CONFIG)
+
+    def test_config_is_valid(self):
+        release_packs.check_config(self.config, REPOSITORY)
+
+    def test_toc_dependencies_come_with_each_project(self):
+        for site, site_config in self.config["sites"].items():
+            bundles = site_config["bundles"]
+            for bundle_name, bundle in bundles.items():
+                dependencies = set()
+                for folder_name in bundle["folders"]:
+                    fields = release_packs.toc_fields((REPOSITORY / folder_name / f"{folder_name}.toc").read_text())
+                    self.assertEqual(fields["Version"], "@project-version@")
+                    dependencies.update(release_packs.name_list(fields.get("Dependencies")))
+                release_packs.check_dependencies(f"{site} {bundle_name}", dependencies,
+                                                 release_packs.folders_installed_with(bundles, bundle_name))
+
+    def test_extras_relations_on_curseforge(self):
+        bundles = self.config["sites"]["curseforge"]["bundles"]
+        if "VagrantMapsExtras" not in bundles:
+            self.skipTest("the Extras bundle was split")
+        metadata = release_packs.curseforge_metadata(bundles, "VagrantMapsExtras", "1.0.0", "notes", [1])
+        self.assertEqual(metadata["relations"]["projects"], [
+            {"slug": "vagrant-maps-data", "type": "requiredDependency"},
+            {"slug": "vagrant-maps", "type": "requiredDependency"}])
+        self.assertEqual(metadata["releaseType"], "release")
+
+
+class SmallPartsTests(unittest.TestCase):
+    def test_game_version_name(self):
+        self.assertEqual(release_packs.game_version_name(16001), "1.60.1")
+
+    def test_time_left(self):
+        self.assertEqual(release_packs.format_time_left(30), "under 1 min")
+        self.assertEqual(release_packs.format_time_left(6 * 60 + 5), "6 min")
+        self.assertEqual(release_packs.format_time_left(85 * 60), "1 h 25 min")
+
+    def test_wago_metadata(self):
+        config = fixture_config()
+        patches = release_packs.wago_supported_patches(config, {16001}, offline=True)
+        metadata = release_packs.wago_metadata("1.1.0-beta1", "notes", patches)
+        self.assertEqual(metadata, {"label": "v1.1.0-beta1", "stability": "beta", "changelog": "notes",
+                                    "supported_forever_patches": ["1.60.1"]})
+
+    def test_github_size_limit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            big = pathlib.Path(folder) / "Big.zip"
+            big.write_bytes(b"x" * 100)
+            config = {"github": {"asset_size_limit_bytes": 50}}
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(release_packs.ReleaseError):
+                release_packs.check_github_sizes(config, [big])
+
+    def test_post_zip_sends_the_form(self):
+        received = {}
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                received["path"] = self.path
+                received["token"] = self.headers["X-Api-Token"]
+                received["body"] = self.rfile.read(int(self.headers["Content-Length"]))
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{"id": 7}')
+
+            def log_message(self, *_arguments):
+                pass
+
+        server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.handle_request, daemon=True).start()
+        with tempfile.TemporaryDirectory() as folder:
+            zip_path = pathlib.Path(folder) / "Pack.zip"
+            zip_path.write_bytes(b"PK-zip-bytes")
+            with contextlib.redirect_stdout(io.StringIO()):
+                status, text = release_packs.post_zip(
+                    f"http://127.0.0.1:{server.server_port}/api/projects/1/upload-file",
+                    {"X-Api-Token": "secret"}, {"displayName": "v1"}, zip_path)
+        server.server_close()
+        self.assertEqual((status, json.loads(text)), (200, {"id": 7}))
+        self.assertEqual(received["path"], "/api/projects/1/upload-file")
+        self.assertEqual(received["token"], "secret")
+        self.assertIn(b'name="metadata"\r\n\r\n{"displayName": "v1"}\r\n', received["body"])
+        self.assertIn(b'name="file"; filename="Pack.zip"', received["body"])
+        self.assertIn(b"\r\n\r\nPK-zip-bytes\r\n--", received["body"])
+
+
+if __name__ == "__main__":
+    unittest.main()
