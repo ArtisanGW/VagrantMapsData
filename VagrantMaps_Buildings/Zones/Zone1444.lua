@@ -31,5 +31,7 @@ pack.zones[1444] = {
         { index = 22, row = 2907, column = 8900, size = 170.66666666666666, floorTop = 2915, floorLeft = 8908, floorBottom = 3002, floorRight = 9008, rooms = { }, nodes = { } },
         { index = 23, row = 4234, column = 8561, size = 170.66666666666666, floorTop = 4242, floorLeft = 8569, floorBottom = 4350, floorRight = 8638, rooms = { }, nodes = { } },
         { index = 24, row = 4846, column = 8463, size = 170.66666666666666, floorTop = 4854, floorLeft = 8471, floorBottom = 4961, floorRight = 8547, rooms = { }, nodes = { } },
+        { index = 25, row = 4287, column = 5214, size = 85.33333333333333, floorTop = 4295, floorLeft = 5222, floorBottom = 4345, floorRight = 5272, rooms = { }, nodes = { } },
+        { index = 26, row = 4388, column = 5281, size = 170.66666666666666, floorTop = 4396, floorLeft = 5289, floorBottom = 4540, floorRight = 5428, rooms = { }, nodes = { } },
     },
 }

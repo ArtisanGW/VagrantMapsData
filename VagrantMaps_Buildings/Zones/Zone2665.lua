@@ -23,5 +23,7 @@ pack.zones[2665] = {
         { index = 14, row = 3863, column = 4875, size = 85.33333333333333, floorTop = 3871, floorLeft = 4883, floorBottom = 3908, floorRight = 4926, rooms = { { floor = 1, height = 695.9, top = 3871.0, left = 4888.3, bottom = 3907.0, right = 4925.4 }, { floor = 2, height = 735.4, top = 3875.1, left = 4883.7, bottom = 3905.9, right = 4915.1 }, }, nodes = { horde = { }, alliance = { }, } },
         { index = 15, row = 4053, column = 4718, size = 42.666666666666664, floorTop = 4061, floorLeft = 4726, floorBottom = 4082, floorRight = 4747, rooms = { }, nodes = { } },
         { index = 16, row = 4076, column = 4756, size = 42.666666666666664, floorTop = 4084, floorLeft = 4764, floorBottom = 4105, floorRight = 4788, rooms = { }, nodes = { } },
+        { index = 17, row = 2812, column = 4729, size = 85.33333333333333, floorTop = 2820, floorLeft = 4737, floorBottom = 2860, floorRight = 4777, rooms = { }, nodes = { } },
+        { index = 18, row = 2646, column = 4814, size = 170.66666666666666, floorTop = 2654, floorLeft = 4822, floorBottom = 2793, floorRight = 4965, rooms = { }, nodes = { } },
     },
 }

@@ -24,5 +24,6 @@ pack.zones[1448] = {
         { index = 15, row = 2799, column = 6024, size = 85.33333333333333, floorTop = 2807, floorLeft = 6032, floorBottom = 2860, floorRight = 6076, rooms = { }, nodes = { } },
         { index = 16, row = 2857, column = 6398, size = 85.33333333333333, floorTop = 2865, floorLeft = 6406, floorBottom = 2908, floorRight = 6443, rooms = { { floor = 1, height = 1647.4, top = 2869.9, left = 6406.5, bottom = 2908.0, right = 6442.6 }, { floor = 2, height = 1686.9, top = 2865.8, left = 6406.8, bottom = 2897.3, right = 6438.1 }, }, nodes = { horde = { { id = 44, x = 3661.52, y = -4390.38, z = 113.05 }, { id = 3242, x = 4393.52, y = -2836.35, z = 1108.13 }, { id = 61, x = 2302.39, y = -2524.55, z = 104.40 }, }, alliance = { { id = 3242, x = 4393.52, y = -2836.35, z = 1108.13 }, { id = 64, x = 2721.99, y = -3880.64, z = 100.87 }, { id = 65, x = 6205.88, y = -1949.63, z = 571.29 }, }, } },
         { index = 17, row = 329, column = 7299, size = 42.666666666666664, floorTop = 337, floorLeft = 7307, floorBottom = 359, floorRight = 7327, rooms = { }, nodes = { } },
+        { index = 18, row = 705, column = 5155, size = 85.33333333333333, floorTop = 713, floorLeft = 5163, floorBottom = 744, floorRight = 5195, rooms = { }, nodes = { } },
     },
 }

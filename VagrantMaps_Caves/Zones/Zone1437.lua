@@ -18,5 +18,11 @@ pack.zones[1437] = {
         { index = 11, row = 2946, column = 3694, size = 128, floorTop = 2991, floorLeft = 3726, floorBottom = 3035, floorRight = 3769, exits = { { row = 3003.5, column = 3742.6, angle = 226.6 }, } },
         { index = 12, row = 3668, column = 3501, size = 512, floorTop = 3699, floorLeft = 3531, floorBottom = 3914, floorRight = 3630, exits = { { row = 3713.0, column = 3582.8, angle = 186.7 }, } },
         { index = 13, row = 3932, column = 3215, size = 128, floorTop = 3964, floorLeft = 3247, floorBottom = 4007, floorRight = 3291, exits = { { row = 3976.0, column = 3262.0, angle = 235.5 }, } },
+        { index = 14, row = 3703, column = 1713, size = 512, floorTop = 3732, floorLeft = 1743, floorBottom = 3756, floorRight = 1963, exits = { { row = 3746.0, column = 1963.9, angle = 89.5 }, { row = 3744.1, column = 1743.3, angle = 269.5 }, } },
+        { index = 15, row = 2821, column = 2930, size = 512, floorTop = 2851, floorLeft = 2961, floorBottom = 3072, floorRight = 2982, exits = { { row = 2851.8, column = 2970.4, angle = 180.5 }, { row = 3072.4, column = 2972.4, angle = 0.5 }, } },
+        { index = 16, row = 2768, column = 2902, size = 512, floorTop = 2797, floorLeft = 2932, floorBottom = 2825, floorRight = 3152, exits = { { row = 2808.8, column = 3152.7, angle = 92.0 }, { row = 2816.5, column = 2932.2, angle = 272.0 }, } },
+        { index = 17, row = 3636, column = 2812, size = 512, floorTop = 3666, floorLeft = 2843, floorBottom = 3784, floorRight = 3039, exits = { { row = 3673.1, column = 3038.2, angle = 118.5 }, { row = 3778.4, column = 2844.3, angle = 298.5 }, } },
+        { index = 18, row = 3174, column = 2967, size = 512, floorTop = 3204, floorLeft = 2997, floorBottom = 3254, floorRight = 3216, exits = { { row = 3214.3, column = 2997.8, angle = 262.0 }, { row = 3245.0, column = 3216.3, angle = 82.0 }, } },
+        { index = 19, row = 3263, column = 3204, size = 512, floorTop = 3293, floorLeft = 3234, floorBottom = 3513, floorRight = 3263, exits = { { row = 3293.7, column = 3244.1, angle = 182.5 }, { row = 3514.1, column = 3253.7, angle = 2.5 }, } },
     },
 }
