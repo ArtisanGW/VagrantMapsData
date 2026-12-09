@@ -9,7 +9,7 @@
         "VagrantMapsData": {
           "title": "Vagrant Maps Data",
           "folders": ["VagrantMaps_Data"],
-          "project_id": null,
+          "project_id": "1863070",
           "slug": "vagrant-maps-data",
           "requires": [],
           "extra_relations": []
