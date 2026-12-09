@@ -6,5 +6,7 @@ pack.zones[1454] = {
     -- its exits (each mouth's cell and the cave pin's angle: the addon draws cave_exit there, the pin inverted).
     caveInsides = {
         { index = 1, row = 879, column = 1202, size = 512, floorTop = 909, floorLeft = 1232, floorBottom = 1097, floorRight = 1497, exits = { { row = 1019.3, column = 1480.3, angle = 45.0 }, } },
+        { index = 2, row = 983, column = 833, size = 256, floorTop = 1013, floorLeft = 863, floorBottom = 1126, floorRight = 969, exits = { { row = 1124.7, column = 887.8, angle = 7.0 }, { row = 1015.5, column = 946.1, angle = 187.0 }, } },
+        { index = 3, row = 435, column = 1082, size = 256, floorTop = 466, floorLeft = 1113, floorBottom = 532, floorRight = 1203, exits = { { row = 499.0, column = 1118.0, angle = 304.0 }, { row = 500.5, column = 1199.0, angle = 124.0 }, } },
     },
 }
