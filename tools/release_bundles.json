@@ -8,7 +8,7 @@
       "bundles": {
         "VagrantMapsData": {
           "title": "Vagrant Maps Data",
-          "folders": ["VagrantMaps_Data"],
+          "folders": ["VagrantMaps_Data", "VagrantMaps_Dungeons"],
           "project_id": "1863070",
           "slug": "vagrant-maps-data",
           "requires": [],
@@ -34,7 +34,7 @@
       "bundles": {
         "VagrantMapsData": {
           "title": "Vagrant Maps Data",
-          "folders": ["VagrantMaps_Data"],
+          "folders": ["VagrantMaps_Data", "VagrantMaps_Dungeons"],
           "project_id": "v63QmLGb",
           "requires": []
         },
@@ -59,6 +59,7 @@
     "title": "Vagrant Maps packs",
     "folders": [
       "VagrantMaps_Data",
+      "VagrantMaps_Dungeons",
       "VagrantMaps_Caves",
       "VagrantMaps_Buildings",
       "VagrantMaps_Climb",

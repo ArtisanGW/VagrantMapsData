@@ -1,0 +1,44 @@
+## Interface: 16001
+## Title: Vagrant Maps Dungeons
+## Notes: The insides of dungeons and raids, floor by floor, in five painted looks. Needs Vagrant Maps.
+## Author: Artisan
+## Version: @project-version@
+## Category: Map
+## Dependencies: VagrantMaps_Data
+
+Pack.lua
+Dungeons/Instance33.lua
+Dungeons/Instance34.lua
+Dungeons/Instance36.lua
+Dungeons/Instance43.lua
+Dungeons/Instance47.lua
+Dungeons/Instance48.lua
+Dungeons/Instance70.lua
+Dungeons/Instance90.lua
+Dungeons/Instance109.lua
+Dungeons/Instance129.lua
+Dungeons/Instance189.lua
+Dungeons/Instance209.lua
+Dungeons/Instance229.lua
+Dungeons/Instance230.lua
+Dungeons/Instance249.lua
+Dungeons/Instance289.lua
+Dungeons/Instance309.lua
+Dungeons/Instance329.lua
+Dungeons/Instance349.lua
+Dungeons/Instance389.lua
+Dungeons/Instance409.lua
+Dungeons/Instance429.lua
+Dungeons/Instance469.lua
+Dungeons/Instance509.lua
+Dungeons/Instance531.lua
+Dungeons/Instance533.lua
+Dungeons/Instance2959.lua
+Dungeons/Instance2970.lua
+Dungeons/Instance2974.lua
+Dungeons/Instance2994.lua
+Dungeons/Instance2998.lua
+Dungeons/Instance2999.lua
+Dungeons/Instance3001.lua
+Dungeons/Instance3039.lua
+Dungeons/Instance3065.lua

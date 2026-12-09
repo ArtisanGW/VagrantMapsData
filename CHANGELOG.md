@@ -1,5 +1,9 @@
 # Vagrant Maps packs
 
+## Unreleased
+
+- Data: the insides of dungeons and raids, floor by floor, in five painted looks (Vagrant Maps' Dungeon insides option)
+
 ## 1.0.1
 
 - Data: the capitals' maps fade out at their edge, so the zone around them shows through with no outline or parchment ring
