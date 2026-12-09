@@ -23,7 +23,7 @@
             "VagrantMaps_Trees",
             "VagrantMaps_Wireframe"
           ],
-          "project_id": null,
+          "project_id": "1863108",
           "slug": "vagrant-maps-extras",
           "requires": ["VagrantMapsData"],
           "extra_relations": [{ "slug": "vagrant-maps", "type": "requiredDependency" }]
