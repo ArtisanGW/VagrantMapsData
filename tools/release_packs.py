@@ -440,6 +440,15 @@ def post_zip(url, headers, metadata, zip_path):
         })
         response = connection.getresponse()
         return response.status, response.read().decode("utf-8", "replace")
+    except (BrokenPipeError, ConnectionResetError) as error:
+        # The site answered before the whole zip was sent, and closed: its answer says why.
+        sent = f"after {format_size(progress.done)} of {format_size(zip_size)} in {int(time.monotonic() - progress.started)} s"
+        try:
+            connection.sock.settimeout(30)
+            response = connection.getresponse()
+            return response.status, f"(answered {sent}) " + response.read().decode("utf-8", "replace")
+        except (OSError, http.client.HTTPException):
+            raise ReleaseError(f"{url}: the site closed the connection {sent}, with no answer ({error})") from error
     except OSError as error:
         raise ReleaseError(f"{url}: {error}") from error
     finally:

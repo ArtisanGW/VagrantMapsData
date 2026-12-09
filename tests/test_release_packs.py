@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import pathlib
+import socket
 import subprocess
 import tempfile
 import threading
@@ -309,6 +310,45 @@ class SmallPartsTests(unittest.TestCase):
         self.assertIn(b'name="metadata"\r\n\r\n{"displayName": "v1"}\r\n', received["body"])
         self.assertIn(b'name="file"; filename="Pack.zip"', received["body"])
         self.assertIn(b"\r\n\r\nPK-zip-bytes\r\n--", received["body"])
+
+    def post_big_zip_to(self, answer):
+        """post_zip of a 64 MB file to a server that reads only the start of the request, sends the answer
+        (bytes, may be empty) and closes."""
+        listener = socket.create_server(("127.0.0.1", 0))
+        self.addCleanup(listener.close)
+
+        def serve():
+            client, _ = listener.accept()
+            client.recv(65536)
+            client.sendall(answer)
+            client.close()
+
+        threading.Thread(target=serve, daemon=True).start()
+        with tempfile.TemporaryDirectory() as folder:
+            zip_path = pathlib.Path(folder) / "Pack.zip"
+            with open(zip_path, "wb") as zip_file:
+                zip_file.truncate(64 * 1024 * 1024)
+            with contextlib.redirect_stdout(io.StringIO()):
+                return release_packs.post_zip(
+                    f"http://127.0.0.1:{listener.getsockname()[1]}/api/projects/1/upload-file",
+                    {"X-Api-Token": "secret-token"}, {"displayName": "v1"}, zip_path)
+
+    def test_post_zip_reports_an_early_refusal(self):
+        body = b'{"errorCode": 1018, "errorMessage": "Invalid game version ID"}'
+        status, text = self.post_big_zip_to(
+            b"HTTP/1.1 400 Bad Request\r\nContent-Type: application/json\r\n"
+            b"Content-Length: " + str(len(body)).encode() + b"\r\nConnection: close\r\n\r\n" + body)
+        self.assertEqual(status, 400)
+        self.assertIn("Invalid game version ID", text)
+        self.assertIn("answered after", text)
+        self.assertNotIn("secret-token", text)
+
+    def test_post_zip_closed_with_no_answer(self):
+        with self.assertRaises(release_packs.ReleaseError) as raised:
+            self.post_big_zip_to(b"")
+        self.assertIn("closed the connection after", str(raised.exception))
+        self.assertIn("with no answer", str(raised.exception))
+        self.assertNotIn("secret-token", str(raised.exception))
 
 
 if __name__ == "__main__":
