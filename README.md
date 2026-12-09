@@ -40,10 +40,14 @@ its version tag is pushed.)
 - `tools/release_packs.sh`: dry run. Builds and checks every zip in `.release/`, prints each size and what
   would be uploaded. Nothing leaves the computer.
 - `tools/release_packs.sh --upload`: uploads the bundles to CurseForge and Wago
-- `tools/release_packs.sh --github-release`: makes this repository's GitHub release `v<version>`, one zip
-  per pack (GitHub takes 2 GB per file at most; the script checks)
-- `--bundle <name>`, `--site curseforge|wago`: only that bundle or site; `--no-bundles`, `--no-github`: skip
-  one kind of zip; `--version`; `--help`
+- `tools/release_packs.sh --github-release`: makes this repository's GitHub release `v<version>`, with
+  both kinds of zip (GitHub takes 2 GB per file at most; the script checks each):
+  - one zip per pack: `VagrantMaps_Data.zip`, `VagrantMaps_Caves.zip`
+  - the bundles' zips, the same as on CurseForge and Wago: `VagrantMapsData-<version>.zip`,
+    `VagrantMapsExtras-<version>.zip`. A bundle zip already in `.release/` is used again when it holds
+    today's files and passes the check; else it is built.
+- `--bundle <name>`, `--site curseforge|wago`: only that bundle or site; `--no-bundles`: skip the
+  CurseForge/Wago part; `--no-github`: skip the GitHub release part; `--version`; `--help`
 
 The version is the newest `## Major.Minor.Patch` of `CHANGELOG.md` (the same as the Vagrant Maps release it
 goes with); that file is the changelog shown on both sites. A real run needs everything committed and pushed.
@@ -56,7 +60,11 @@ goes with); that file is the changelog shown on both sites. A real run needs eve
 - `requires`: the bundles (same site) a bundle needs. The tocs' `## Dependencies` must come with them, and on
   CurseForge they become required relations (by `slug`); `extra_relations` adds projects released elsewhere
   (Vagrant Maps itself). Wago's upload takes no relations: set them on the project's page.
-- `github`: the repository and the folders zipped one by one for its release
+- `github`: the repository and the folders zipped one by one for its release; every bundle's zip goes
+  there too
+
+Wago's web upload refuses big files (413): a Wago version is made from the GitHub release ("create version
+from GitHub release") with the bundle's zip, `VagrantMapsExtras-<version>.zip` for Vagrant Maps Extras.
 
 A zip holds its addon folders at the top, each toc at the release version, the tracked Lua and tocs plus the
 `Media/*.blp` pictures. Backups (`*.bak-*`) and `.tga` files never go in.

@@ -7,7 +7,8 @@ where is in release_bundles.json, next to this file:
 
 - sites: for CurseForge and for Wago, its bundles: bundle name -> pack folders -> that site's project.
   Splitting a bundle (one project per pack) is an edit of that list, nothing else.
-- github: one zip per pack folder, as assets of a GitHub release of this repository
+- github: the assets of a GitHub release of this repository: one zip per pack folder, and the bundles' zips
+  (Wago makes its versions from them: its own upload refuses big files)
 
 Default is a dry run: build and check every zip, print what would be uploaded. --upload sends the bundles to
 CurseForge and Wago, --github-release makes the GitHub release. Run it through release_packs.sh.
@@ -224,6 +225,31 @@ def build_zip(zip_path, entries, version):
                 archive.write(path, archive_name)
             progress.add(path.stat().st_size)
     return zip_path
+
+
+def bundle_entries(folders, data_root):
+    entries = []
+    for folder_name in folders:
+        entries += pack_folder_entries(folder_name, data_root)
+    return entries
+
+
+def zip_holds_entries(zip_path, entries, version):
+    """True when the zip is there and holds exactly these entries: each name, at the size build_zip would
+    write (the version token replaced in the text files)."""
+    if not zip_path.is_file():
+        return False
+    expected_sizes = {}
+    for archive_name, path in entries:
+        if path.suffix.lower() in TEXT_SUFFIXES:
+            expected_sizes[archive_name] = len(path.read_bytes().replace(VERSION_TOKEN.encode(), version.encode()))
+        else:
+            expected_sizes[archive_name] = path.stat().st_size
+    try:
+        with zipfile.ZipFile(zip_path) as archive:
+            return {info.filename: info.file_size for info in archive.infolist()} == expected_sizes
+    except (zipfile.BadZipFile, OSError):
+        return False
 
 
 # ---------------------------------------------------------------- checking a zip
@@ -501,14 +527,32 @@ def project_links(config):
     return lines
 
 
+def bundle_title(config, bundle_name):
+    for site in config["sites"]:
+        if bundle_name in config["sites"][site]["bundles"]:
+            return config["sites"][site]["bundles"][bundle_name]["title"]
+
+
+def bundle_zip_name(bundle_name, version):
+    return f"{bundle_name}-{version}.zip"
+
+
 def github_release_notes(config, version):
     github = config["github"]
     lines = [
-        f"The picture packs of Vagrant Maps {version}. Each zip holds one addon folder: unzip it into `Interface/AddOns`.",
+        f"The picture packs of Vagrant Maps {version}. Unzip a zip into `Interface/AddOns`.",
         "",
         f"Vagrant Maps itself: https://github.com/{github['addon_repository']}/releases/tag/v{version}",
         "It needs `VagrantMaps_Data`; the other packs are optional.",
+        "",
+        "Combined zips, the same as on CurseForge and Wago:",
+        "",
     ]
+    for bundle_name, folders in all_bundles(config).items():
+        lines.append(f"- `{bundle_zip_name(bundle_name, version)}`: {bundle_title(config, bundle_name)} "
+                     f"({', '.join(folders)})")
+    lines += ["", "One pack per zip, the same pictures:", ""]
+    lines += [f"- `{folder_name}.zip`: only {folder_name}" for folder_name in github["folders"]]
     links = project_links(config)
     if links:
         lines += ["", "With an addon manager:", ""] + links
@@ -550,9 +594,10 @@ def parse_arguments(arguments):
     parser.add_argument("--bundle", action="append", help="only this bundle (repeatable; default: all)")
     parser.add_argument("--site", action="append", choices=SITES, help="only this site (repeatable; default: all)")
     parser.add_argument("--upload", action="store_true", help="upload the bundles to CurseForge and Wago")
-    parser.add_argument("--github-release", action="store_true", help="make the packs' GitHub release")
-    parser.add_argument("--no-bundles", action="store_true", help="skip the CurseForge/Wago zips")
-    parser.add_argument("--no-github", action="store_true", help="skip the GitHub per-pack zips")
+    parser.add_argument("--github-release", action="store_true",
+                        help="make the packs' GitHub release: one zip per pack, and the bundles' zips")
+    parser.add_argument("--no-bundles", action="store_true", help="skip the CurseForge/Wago part")
+    parser.add_argument("--no-github", action="store_true", help="skip the GitHub release part")
     parser.add_argument("--offline", action="store_true", help="dry run without asking the sites for their game versions")
     parser.add_argument("--output", type=pathlib.Path, help="where the zips go (default: .release in this repository)")
     parser.add_argument("--config", type=pathlib.Path, default=DEFAULT_CONFIG)
@@ -608,10 +653,8 @@ def site_plans(config, options, bundle_name, interfaces, dependencies, version, 
 
 def release_bundle(config, options, data_root, output, bundle_name, folders, version, changelog):
     print(f"\n{bundle_name}: {', '.join(folders)}")
-    entries = []
-    for folder_name in folders:
-        entries += pack_folder_entries(folder_name, data_root)
-    zip_path = build_zip(output / f"{bundle_name}-{version}.zip", entries, version)
+    entries = bundle_entries(folders, data_root)
+    zip_path = build_zip(output / bundle_zip_name(bundle_name, version), entries, version)
     interfaces, dependencies = check_zip(zip_path, folders, version)
     print(f"  {zip_path.name}: {format_size(zip_path.stat().st_size)}, {len(entries)} files, checked")
     plans = site_plans(config, options, bundle_name, interfaces, dependencies, version, changelog)
@@ -630,14 +673,33 @@ def release_bundle(config, options, data_root, output, bundle_name, folders, ver
         upload(plan["project_id"], plan["token"], plan["metadata"], zip_path)
 
 
+def github_bundle_zip(data_root, output, bundle_name, folders, version):
+    """The bundle's zip for the GitHub release: the one already in the output folder when it holds the
+    bundle's files of today and passes the check, else a new one."""
+    zip_path = output / bundle_zip_name(bundle_name, version)
+    entries = bundle_entries(folders, data_root)
+    if zip_holds_entries(zip_path, entries, version):
+        try:
+            check_zip(zip_path, folders, version)
+            print(f"  {zip_path.name}: already built, checked")
+            return zip_path
+        except ReleaseError:
+            pass
+    build_zip(zip_path, entries, version)
+    check_zip(zip_path, folders, version)
+    return zip_path
+
+
 def release_github(config, options, data_root, output, version):
     github = config["github"]
-    print(f"\nGitHub release of {github['repository']}: one zip per pack")
+    print(f"\nGitHub release of {github['repository']}: one zip per pack, and the bundles' zips")
     zip_paths = []
     for folder_name in github["folders"]:
         zip_path = build_zip(output / f"{folder_name}.zip", pack_folder_entries(folder_name, data_root), version)
         check_zip(zip_path, [folder_name], version)
         zip_paths.append(zip_path)
+    for bundle_name, folders in all_bundles(config).items():
+        zip_paths.append(github_bundle_zip(data_root, output, bundle_name, folders, version))
     check_github_sizes(config, zip_paths)
     notes_path = output / "github_release_notes.md"
     notes_path.write_text(github_release_notes(config, version))

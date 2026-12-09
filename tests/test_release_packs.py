@@ -162,7 +162,10 @@ class DryRunTests(FixtureCase):
         self.assertNotIn("@project-version@", toc)
 
     def test_github_zip_is_one_addon_folder(self):
-        self.run_tool("--no-bundles")
+        code, printed = self.run_tool("--no-bundles")
+        self.assertEqual(code, 0, printed)
+        self.assertIn("VagrantMapsData-1.2.3.zip VagrantMapsExtras-1.2.3.zip".replace(" ", " " + str(self.output) + "/"),
+                      printed)
         self.assertEqual(self.zip_names("VagrantMaps_Caves.zip"), {
             "VagrantMaps_Caves/VagrantMaps_Caves.toc", "VagrantMaps_Caves/Pack.lua",
             "VagrantMaps_Caves/Zones/Zone1.lua", "VagrantMaps_Caves/Media/Zone1_0_0.blp"})
@@ -171,6 +174,88 @@ class DryRunTests(FixtureCase):
         # No project exists yet in the fixture: no link is made up.
         self.assertNotIn("curseforge.com", notes)
         self.assertNotIn("wago.io", notes)
+
+    def allow_real_run(self):
+        """Makes the fixture's commit look pushed, and catches the gh command instead of running it."""
+        subprocess.run(["git", "-C", str(self.root), "update-ref", "refs/remotes/origin/main", "HEAD"], check=True)
+        gh_commands = []
+        original_run = subprocess.run
+
+        def run_but_catch_gh(command, *arguments, **named):
+            if command[0] == "gh":
+                gh_commands.append(command)
+                return subprocess.CompletedProcess(command, 0)
+            return original_run(command, *arguments, **named)
+        subprocess.run = run_but_catch_gh
+        self.addCleanup(setattr, subprocess, "run", original_run)
+        return gh_commands
+
+    def test_github_release_attaches_pack_zips_and_bundle_zips(self):
+        gh_commands = self.allow_real_run()
+        code, printed = self.run_tool("--no-bundles", "--github-release")
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(len(gh_commands), 1)
+        command = gh_commands[0]
+        self.assertEqual(command[:4], ["gh", "release", "create", "v1.2.3"])
+        assets = [pathlib.Path(part).name for part in command if part.endswith(".zip")]
+        self.assertEqual(sorted(assets), ["VagrantMapsData-1.2.3.zip", "VagrantMapsExtras-1.2.3.zip",
+                                          "VagrantMaps_Caves.zip", "VagrantMaps_Climb.zip", "VagrantMaps_Data.zip"])
+        for asset in assets:
+            self.assertTrue((self.output / asset).is_file(), asset)
+        self.assertEqual({name.split("/")[0] for name in self.zip_names("VagrantMapsExtras-1.2.3.zip")},
+                         {"VagrantMaps_Caves", "VagrantMaps_Climb"})
+
+    def test_github_release_notes_say_what_each_zip_is(self):
+        self.run_tool("--no-bundles")
+        notes = (self.output / "github_release_notes.md").read_text()
+        self.assertIn("- `VagrantMapsData-1.2.3.zip`: Vagrant Maps Data (VagrantMaps_Data)\n", notes)
+        self.assertIn("- `VagrantMapsExtras-1.2.3.zip`: Vagrant Maps Extras (VagrantMaps_Caves, VagrantMaps_Climb)\n",
+                      notes)
+        for folder_name in ("VagrantMaps_Data", "VagrantMaps_Caves", "VagrantMaps_Climb"):
+            self.assertIn(f"- `{folder_name}.zip`: only {folder_name}\n", notes)
+
+    def test_github_size_limit_applies_to_the_bundle_zips(self):
+        self.run_tool("--no-github")
+        config = fixture_config()
+        # Only the Extras zip (two packs) is over it.
+        config["github"]["asset_size_limit_bytes"] = (self.output / "VagrantMapsExtras-1.2.3.zip").stat().st_size - 1
+        self.write_config(config)
+        subprocess.run(["git", "-C", str(self.root), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                        "commit", "-q", "-a", "-m", "Limit"], check=True)
+        gh_commands = self.allow_real_run()
+        code, printed = self.run_tool("--no-bundles", "--github-release")
+        self.assertEqual(code, 1, printed)
+        self.assertIn("too big for a GitHub release asset: VagrantMapsExtras-1.2.3.zip", printed)
+        self.assertEqual(gh_commands, [])
+
+    def test_built_bundle_zip_is_used_again_only_while_valid(self):
+        self.run_tool("--no-github")
+        extras = self.output / "VagrantMapsExtras-1.2.3.zip"
+        built = extras.read_bytes()
+        marked = built + b"same zip, marked"
+        extras.write_bytes(marked)
+
+        code, printed = self.run_tool("--no-bundles")
+        self.assertEqual(code, 0, printed)
+        self.assertIn("VagrantMapsExtras-1.2.3.zip: already built, checked", printed)
+        self.assertIn("VagrantMapsData-1.2.3.zip: already built, checked", printed)
+        self.assertEqual(extras.read_bytes(), marked)
+
+        # A picture changed since: built again.
+        write(self.root / "VagrantMaps_Climb" / "Media" / "Zone1_0_0.blp", "BLP2 new picture")
+        code, printed = self.run_tool("--no-bundles")
+        self.assertEqual(code, 0, printed)
+        self.assertNotIn("VagrantMapsExtras-1.2.3.zip: already built", printed)
+        self.assertIn("VagrantMapsData-1.2.3.zip: already built, checked", printed)
+        with zipfile.ZipFile(extras) as archive:
+            self.assertEqual(archive.read("VagrantMaps_Climb/Media/Zone1_0_0.blp"), b"BLP2 new picture")
+
+        # A broken zip: built again.
+        extras.write_bytes(b"not a zip")
+        code, printed = self.run_tool("--no-bundles")
+        self.assertEqual(code, 0, printed)
+        self.assertNotIn("VagrantMapsExtras-1.2.3.zip: already built", printed)
+        self.assertTrue(zipfile.is_zipfile(extras))
 
     def test_split_per_pack_is_only_a_config_edit(self):
         config = fixture_config()
