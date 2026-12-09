@@ -3,7 +3,7 @@
 ## Notes: Every tree in its own colors: autumn, gold, pine, dead and burnt trees. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
-## Category: Unreleased Map
+## Category: Map
 ## Dependencies: VagrantMaps_Data
 
 Pack.lua

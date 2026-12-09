@@ -3,7 +3,7 @@
 ## Notes: The insides of caves, shown while you are in one. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
-## Category: Unreleased Map
+## Category: Map
 ## Dependencies: VagrantMaps_Data
 
 Pack.lua

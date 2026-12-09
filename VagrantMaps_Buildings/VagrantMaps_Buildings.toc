@@ -3,7 +3,7 @@
 ## Notes: The insides of buildings and their floors, shown while you are in one. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
-## Category: Unreleased Map
+## Category: Map
 ## Dependencies: VagrantMaps_Data
 
 Pack.lua

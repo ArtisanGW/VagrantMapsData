@@ -3,7 +3,7 @@
 ## Notes: The climb path lines over the walk map. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
-## Category: Unreleased Map
+## Category: Map
 ## Dependencies: VagrantMaps_Data
 
 Pack.lua

@@ -3,7 +3,7 @@
 ## Notes: The outlines for the wireframe map. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
-## Category: Unreleased Map
+## Category: Map
 ## Dependencies: VagrantMaps_Data
 
 Pack.lua
