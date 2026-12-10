@@ -132,9 +132,10 @@ def pack_folders(data_root):
 
 
 def check_config(config, data_root):
-    """The config's own rules. On each site every pack folder is in exactly one bundle, and a bundle only
-    requires bundles of its site. A bundle name means the same folders on every site (one zip per name).
-    A held back pack folder ("held_back": released later) is in no bundle and not on GitHub."""
+    """The config's own rules. On each site every pack folder is in exactly one bundle, or in the site's
+    "without_project" (no project there for it, on purpose), and a bundle only requires bundles of its site.
+    A bundle name means the same folders on every site (one zip per name). A held back pack folder
+    ("held_back": released later) is in no bundle and not on GitHub."""
     problems = []
     held_back = config.get("held_back", [])
     for folder_name in held_back:
@@ -169,8 +170,14 @@ def check_config(config, data_root):
                     problems.append(f"{where}: requires {required}, which is not a {site} bundle")
                 elif site == "curseforge" and not bundles[required].get("slug"):
                     problems.append(f"{where}: requires {required}, which has no slug")
+        without_project = config["sites"][site].get("without_project", [])
+        for folder_name in without_project:
+            if folder_name in bundle_of_folder:
+                problems.append(f"{site}: {folder_name} is in without_project and in a bundle")
+            elif folder_name not in packs:
+                problems.append(f"{site} without_project: {folder_name} is not a pack folder of {data_root}")
         for folder_name in packs:
-            if folder_name not in bundle_of_folder:
+            if folder_name not in bundle_of_folder and folder_name not in without_project:
                 problems.append(f"{site}: pack folder {folder_name} is in no bundle")
     for folder_name in packs:
         if folder_name not in config["github"]["folders"]:

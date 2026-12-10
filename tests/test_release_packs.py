@@ -321,6 +321,43 @@ class ConfigRuleTests(FixtureCase):
         self.assertIn("curseforge bundle VagrantMapsExtras: VagrantMaps_Climb is held back", printed)
         self.assertIn("github: VagrantMaps_Climb is held back", printed)
 
+    def split_climb_on_curseforge_only(self):
+        """Climb leaves Extras: its own CurseForge bundle, and no Wago project."""
+        config = fixture_config()
+        for site in ("curseforge", "wago"):
+            config["sites"][site]["bundles"]["VagrantMapsExtras"]["folders"].remove("VagrantMaps_Climb")
+        config["sites"]["curseforge"]["bundles"]["VagrantMapsClimb"] = {
+            "title": "Climb", "folders": ["VagrantMaps_Climb"], "project_id": None, "slug": "climb",
+            "requires": ["VagrantMapsData"], "extra_relations": []}
+        return config
+
+    def test_folder_without_project_on_a_site(self):
+        config = self.split_climb_on_curseforge_only()
+        config["sites"]["wago"]["without_project"] = ["VagrantMaps_Climb"]
+        self.write_config(config)
+        code, printed = self.run_tool()
+        self.assertEqual(code, 0, printed)
+        climb = printed.split("\nVagrantMapsClimb:")[1].split("\nGitHub release")[0]
+        self.assertIn("would upload to CurseForge", climb)
+        self.assertNotIn("Wago", climb)
+        self.assertTrue((self.output / "VagrantMapsClimb-1.2.3.zip").exists())
+        self.assertTrue((self.output / "VagrantMaps_Climb.zip").exists())
+
+    def test_folder_without_project_must_be_listed(self):
+        self.write_config(self.split_climb_on_curseforge_only())
+        code, printed = self.run_tool()
+        self.assertEqual(code, 1)
+        self.assertIn("wago: pack folder VagrantMaps_Climb is in no bundle", printed)
+
+    def test_folder_without_project_and_in_a_bundle_is_refused(self):
+        config = fixture_config()
+        config["sites"]["wago"]["without_project"] = ["VagrantMaps_Climb", "VagrantMaps_Nothing"]
+        self.write_config(config)
+        code, printed = self.run_tool()
+        self.assertEqual(code, 1)
+        self.assertIn("wago: VagrantMaps_Climb is in without_project and in a bundle", printed)
+        self.assertIn("wago without_project: VagrantMaps_Nothing is not a pack folder", printed)
+
     def test_toc_dependency_must_come_with_the_project(self):
         self.write_config(fixture_config(extras_requires=()))
         code, printed = self.run_tool("--no-github")
@@ -362,6 +399,18 @@ class RealConfigTests(unittest.TestCase):
             {"slug": "vagrant-maps-data", "type": "requiredDependency"},
             {"slug": "vagrant-maps", "type": "requiredDependency"}])
         self.assertEqual(metadata["releaseType"], "release")
+
+    def test_dungeon_looks_is_its_own_curseforge_project(self):
+        curseforge = self.config["sites"]["curseforge"]["bundles"]
+        self.assertEqual(curseforge["VagrantMapsDungeonLooks"]["folders"], ["VagrantMaps_DungeonLooks"])
+        self.assertEqual(curseforge["VagrantMapsDungeonLooks"]["project_id"], "1866161")
+        self.assertNotIn("VagrantMaps_DungeonLooks", curseforge["VagrantMapsExtras"]["folders"])
+        self.assertIn("VagrantMaps_DungeonLooks", self.config["github"]["folders"])
+        self.assertNotIn("VagrantMaps_DungeonLooks", self.config.get("held_back", []))
+        metadata = release_packs.curseforge_metadata(curseforge, "VagrantMapsDungeonLooks", "2.0.0", "notes", [1])
+        self.assertEqual(metadata["relations"]["projects"], [
+            {"slug": "vagrant-maps-data", "type": "requiredDependency"},
+            {"slug": "vagrant-maps", "type": "requiredDependency"}])
 
 
 class SmallPartsTests(unittest.TestCase):

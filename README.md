@@ -20,7 +20,7 @@ Vagrant Maps Extras (optional):
 - `VagrantMaps_Wireframe`: the wireframe map's outlines
 - `VagrantMaps_Trees`: colored trees: the Data pack's tiles with each tree in its own colors
 
-Held back, released later as its own pack (not in 2.0.0):
+Vagrant Maps Dungeon Looks (optional, its own project):
 
 - `VagrantMaps_DungeonLooks`: the other dungeon looks: Parchment plan, Lamplit, Treasure map, Lantern
 
@@ -37,7 +37,8 @@ Every pack but Data has `## Dependencies: VagrantMaps_Data` (not `VagrantMaps`, 
 |---|---|---|---|
 | Vagrant Maps (the addon) | [project 1863043](https://www.curseforge.com/projects/1863043) | [RNL4yDNo](https://addons.wago.io/addons/RNL4yDNo) | [releases](https://github.com/ArtisanGW/VagrantMaps/releases) |
 | Vagrant Maps Data (needed; zones, climb paths, and the insides in their default look) | [CurseForge](https://www.curseforge.com/projects/1863070) | [v63QmLGb](https://addons.wago.io/addons/v63QmLGb) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
-| Vagrant Maps Extras (the insides' other looks, colored trees, wireframe) | [CurseForge](https://www.curseforge.com/projects/1863108) | [n6VY53Nd](https://addons.wago.io/addons/n6VY53Nd) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
+| Vagrant Maps Extras (the caves' and buildings' other looks, colored trees, wireframe) | [CurseForge](https://www.curseforge.com/projects/1863108) | [n6VY53Nd](https://addons.wago.io/addons/n6VY53Nd) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
+| Vagrant Maps Dungeon Looks (the dungeons' other looks) | [CurseForge](https://www.curseforge.com/wow/addons/vagrant-dungeons-looks) | none | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
 
 From GitHub: unzip each zip into `Interface/AddOns`.
 
@@ -65,8 +66,8 @@ its version tag is pushed.)
   both kinds of zip (GitHub takes 2 GB per file at most; the script checks each):
   - one zip per pack: `VagrantMaps_Data.zip`, `VagrantMaps_Caves.zip`
   - the bundles' zips, the same as on CurseForge and Wago: `VagrantMapsData-<version>.zip`,
-    `VagrantMapsExtras-<version>.zip`. A bundle zip already in `.release/` is used again when it holds
-    today's files and passes the check; else it is built.
+    `VagrantMapsExtras-<version>.zip`, `VagrantMapsDungeonLooks-<version>.zip`. A bundle zip already in
+    `.release/` is used again when it holds today's files and passes the check; else it is built.
 - `--bundle <name>`, `--site curseforge|wago`: only that bundle or site; `--no-bundles`: skip the
   CurseForge/Wago part; `--no-github`: skip the GitHub release part; `--version`; `--help`
 
@@ -76,7 +77,8 @@ goes with); that file is the changelog shown on both sites. A real run needs eve
 `tools/release_bundles.json` says what goes where:
 
 - `sites`: for `curseforge` and for `wago`, its bundles: bundle name -> pack `folders` -> that site's
-  `project_id`. Every pack folder is in exactly one bundle per site. To split a bundle (one project per
+  `project_id`. Every pack folder is in exactly one bundle per site, or in that site's `without_project`
+  (no project there for it: Dungeon Looks has none on Wago). To split a bundle (one project per
   pack), replace it by one bundle per folder, each with its own project id: nothing else changes.
 - `requires`: the bundles (same site) a bundle needs. The tocs' `## Dependencies` must come with them, and on
   CurseForge they become required relations (by `slug`); `extra_relations` adds projects released elsewhere
