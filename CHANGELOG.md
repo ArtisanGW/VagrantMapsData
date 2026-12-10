@@ -5,9 +5,9 @@
 Pack format 2, needs Vagrant Maps 2.0.0 (Vagrant Maps 1.x does not read it).
 
 - Data now holds the default looks of the insides (Caves: Rock, Buildings: Open, Dungeons: Cutaway) and the climb paths
-- Extras holds the other cave, building and dungeon looks, in three new folders (VagrantMaps_CaveLooks, VagrantMaps_BuildingLooks, VagrantMaps_DungeonLooks), the colored trees and the wireframe map
+- Extras holds the other cave and building looks, in two new folders (VagrantMaps_CaveLooks, VagrantMaps_BuildingLooks), the colored trees and the wireframe map
 - Three new building looks: Open (the roof lifted off, the map around; the default, in Data), Lamplit and Washes (in Extras)
-- The painted dungeon and raid floors ship already, for a later release of Vagrant Maps
+- The painted dungeon and raid floors ship already in Data (Cutaway look), for a later release of Vagrant Maps; their other looks come later as their own pack
 
 ## 1.0.1
 

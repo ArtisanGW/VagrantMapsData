@@ -297,6 +297,30 @@ class ConfigRuleTests(FixtureCase):
         self.assertIn("wago: pack folder VagrantMaps_Climb is in no bundle", printed)
         self.assertIn("other folders than the bundle of that name", printed)
 
+    def test_held_back_folder_is_in_no_bundle_and_no_zip(self):
+        config = fixture_config()
+        for site in ("curseforge", "wago"):
+            config["sites"][site]["bundles"]["VagrantMapsExtras"]["folders"].remove("VagrantMaps_Climb")
+        config["github"]["folders"].remove("VagrantMaps_Climb")
+        config["held_back"] = ["VagrantMaps_Climb"]
+        self.write_config(config)
+        code, printed = self.run_tool()
+        self.assertEqual(code, 0, printed)
+        self.assertTrue((self.output / "VagrantMaps_Caves.zip").exists())
+        self.assertFalse((self.output / "VagrantMaps_Climb.zip").exists())
+        for zip_path in self.output.glob("*.zip"):
+            with zipfile.ZipFile(zip_path) as archive:
+                self.assertFalse(any(name.startswith("VagrantMaps_Climb/") for name in archive.namelist()))
+
+    def test_held_back_folder_in_a_bundle_is_refused(self):
+        config = fixture_config()
+        config["held_back"] = ["VagrantMaps_Climb"]
+        self.write_config(config)
+        code, printed = self.run_tool()
+        self.assertEqual(code, 1)
+        self.assertIn("curseforge bundle VagrantMapsExtras: VagrantMaps_Climb is held back", printed)
+        self.assertIn("github: VagrantMaps_Climb is held back", printed)
+
     def test_toc_dependency_must_come_with_the_project(self):
         self.write_config(fixture_config(extras_requires=()))
         code, printed = self.run_tool("--no-github")

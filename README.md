@@ -17,9 +17,12 @@ Vagrant Maps Extras (optional):
   (Parchment, Strata, Lantern, Washes)
 - `VagrantMaps_BuildingLooks`: the other building looks: the zone map's Cutaway and the minimap's Parchment
   (`plan`), Timber, Lamplit and Washes
-- `VagrantMaps_DungeonLooks`: the other dungeon looks: Parchment plan, Lamplit, Treasure map, Lantern
 - `VagrantMaps_Wireframe`: the wireframe map's outlines
 - `VagrantMaps_Trees`: colored trees: the Data pack's tiles with each tree in its own colors
+
+Held back, released later as its own pack (not in 2.0.0):
+
+- `VagrantMaps_DungeonLooks`: the other dungeon looks: Parchment plan, Lamplit, Treasure map, Lantern
 
 A looks pack holds pictures only (its zone files are empty, so the addon gets its pictures path for each zone);
 the insides' Lua, the flat tiles of every dungeon look included, stays in the default pack.
@@ -80,6 +83,8 @@ goes with); that file is the changelog shown on both sites. A real run needs eve
   (Vagrant Maps itself). Wago's upload takes no relations: set them on the project's page.
 - `github`: the repository and the folders zipped one by one for its release; every bundle's zip goes
   there too
+- `held_back`: pack folders kept out of every bundle and of the GitHub release (released later); the folder
+  stays on disk
 
 Wago's web upload refuses big files (413): a Wago version is made from the GitHub release ("create version
 from GitHub release") with the bundle's zip, `VagrantMapsExtras-<version>.zip` for Vagrant Maps Extras.

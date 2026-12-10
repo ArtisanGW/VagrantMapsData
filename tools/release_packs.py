@@ -133,9 +133,14 @@ def pack_folders(data_root):
 
 def check_config(config, data_root):
     """The config's own rules. On each site every pack folder is in exactly one bundle, and a bundle only
-    requires bundles of its site. A bundle name means the same folders on every site (one zip per name)."""
+    requires bundles of its site. A bundle name means the same folders on every site (one zip per name).
+    A held back pack folder ("held_back": released later) is in no bundle and not on GitHub."""
     problems = []
-    packs = pack_folders(data_root)
+    held_back = config.get("held_back", [])
+    for folder_name in held_back:
+        if folder_name not in pack_folders(data_root):
+            problems.append(f"held_back: {folder_name} is not a pack folder of {data_root}")
+    packs = [folder_name for folder_name in pack_folders(data_root) if folder_name not in held_back]
     folders_of_bundle = {}
     for site in config["sites"]:
         if site not in SITES:
@@ -155,7 +160,9 @@ def check_config(config, data_root):
                 if folder_name in bundle_of_folder:
                     problems.append(f"{site}: {folder_name} is in two bundles")
                 bundle_of_folder[folder_name] = bundle_name
-                if folder_name not in packs:
+                if folder_name in held_back:
+                    problems.append(f"{where}: {folder_name} is held back")
+                elif folder_name not in packs:
                     problems.append(f"{where}: {folder_name} is not a pack folder of {data_root}")
             for required in bundle.get("requires", []):
                 if required not in bundles:
@@ -169,7 +176,9 @@ def check_config(config, data_root):
         if folder_name not in config["github"]["folders"]:
             problems.append(f"github: pack folder {folder_name} is not in the folders")
     for folder_name in config["github"]["folders"]:
-        if folder_name not in packs:
+        if folder_name in held_back:
+            problems.append(f"github: {folder_name} is held back")
+        elif folder_name not in packs:
             problems.append(f"github: {folder_name} is not a pack folder of {data_root}")
     if not (data_root / config["changelog"]).is_file():
         problems.append(f"no changelog {data_root / config['changelog']}")
