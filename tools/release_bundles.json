@@ -1,6 +1,6 @@
 {
   "changelog": "CHANGELOG.md",
-  "held_back": ["VagrantMaps_DungeonLooks"],
+  "held_back": [],
   "game_by_interface_thousands": {
     "16": { "curseforge_game_version_type_id": 88568, "wago_flavor": "forever" }
   },
@@ -33,6 +33,14 @@
           "slug": "vagrant-maps-extras",
           "requires": ["VagrantMapsData"],
           "extra_relations": [{ "slug": "vagrant-maps", "type": "requiredDependency" }]
+        },
+        "VagrantMapsDungeonLooks": {
+          "title": "Vagrant Maps Dungeon Looks",
+          "folders": ["VagrantMaps_DungeonLooks"],
+          "project_id": "1866161",
+          "slug": "vagrant-dungeons-looks",
+          "requires": ["VagrantMapsData"],
+          "extra_relations": [{ "slug": "vagrant-maps", "type": "requiredDependency" }]
         }
       }
     },
@@ -61,7 +69,8 @@
           "project_id": "n6VY53Nd",
           "requires": ["VagrantMapsData"]
         }
-      }
+      },
+      "without_project": ["VagrantMaps_DungeonLooks"]
     }
   },
   "github": {
@@ -76,6 +85,7 @@
       "VagrantMaps_Climb",
       "VagrantMaps_CaveLooks",
       "VagrantMaps_BuildingLooks",
+      "VagrantMaps_DungeonLooks",
       "VagrantMaps_Trees",
       "VagrantMaps_Wireframe"
     ],
