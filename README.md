@@ -3,25 +3,38 @@
 The pictures and zone data of [Vagrant Maps](../VagrantMaps), one addon folder per feature, so an update
 to the addon's code doesn't mean downloading the pictures again:
 
-- `VagrantMaps_Data`: the painted map of each zone, its dungeon, fire and cave pins (needed)
-- `VagrantMaps_Dungeons`: the insides of dungeons and raids, floor by floor, in five painted looks (ships with
-  Data)
-- `VagrantMaps_Caves`: cave insides
-- `VagrantMaps_Buildings`: building insides and floors
-- `VagrantMaps_Wireframe`: the wireframe map's outlines
+Vagrant Maps Data (needed):
+
+- `VagrantMaps_Data`: the painted map of each zone, its dungeon, fire and cave pins
+- `VagrantMaps_Dungeons`: the insides of dungeons and raids, floor by floor, in the Cutaway look
+- `VagrantMaps_Caves`: cave insides, in the Rock look (the minimap's in-cave view)
+- `VagrantMaps_Buildings`: building insides and floors, in the Timber look (the minimap's in-building view)
 - `VagrantMaps_Climb`: climb paths
-- `VagrantMaps_Trees`: colored trees (optional): the Data pack's tiles with each tree in its own colors
+
+Vagrant Maps Extras (optional):
+
+- `VagrantMaps_CaveLooks`: the other cave looks: the zone map's (Cutaway, Depth, Hill) and the minimap's
+  (Parchment, Strata, Lantern, Washes)
+- `VagrantMaps_BuildingLooks`: the other building looks: the zone map's Cutaway and the minimap's Parchment
+  (`plan`)
+- `VagrantMaps_DungeonLooks`: the other dungeon looks: Parchment plan, Lamplit, Treasure map, Lantern
+- `VagrantMaps_Wireframe`: the wireframe map's outlines
+- `VagrantMaps_Trees`: colored trees: the Data pack's tiles with each tree in its own colors
+
+A looks pack holds pictures only (its zone files are empty, so the addon gets its pictures path for each zone);
+the insides' Lua, the flat tiles of every dungeon look included, stays in the default pack.
 
 Every pack but Data has `## Dependencies: VagrantMaps_Data` (not `VagrantMaps`, which names the packs in its
-`OptionalDeps`: that would be a circle).
+`OptionalDeps`: that would be a circle); a looks pack also depends on its default pack (`VagrantMaps_Caves`,
+`VagrantMaps_Buildings`, `VagrantMaps_Dungeons`).
 
 ## Download
 
 | | CurseForge | Wago | GitHub |
 |---|---|---|---|
 | Vagrant Maps (the addon) | [project 1863043](https://www.curseforge.com/projects/1863043) | [RNL4yDNo](https://addons.wago.io/addons/RNL4yDNo) | [releases](https://github.com/ArtisanGW/VagrantMaps/releases) |
-| Vagrant Maps Data (needed; zones and dungeon insides) | [CurseForge](https://www.curseforge.com/projects/1863070) | [v63QmLGb](https://addons.wago.io/addons/v63QmLGb) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): `VagrantMaps_Data.zip`, `VagrantMaps_Dungeons.zip` |
-| Vagrant Maps Extras (caves, buildings, climb paths, colored trees, wireframe) | [CurseForge](https://www.curseforge.com/projects/1863108) | [n6VY53Nd](https://addons.wago.io/addons/n6VY53Nd) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
+| Vagrant Maps Data (needed; zones, climb paths, and the insides in their default look) | [CurseForge](https://www.curseforge.com/projects/1863070) | [v63QmLGb](https://addons.wago.io/addons/v63QmLGb) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
+| Vagrant Maps Extras (the insides' other looks, colored trees, wireframe) | [CurseForge](https://www.curseforge.com/projects/1863108) | [n6VY53Nd](https://addons.wago.io/addons/n6VY53Nd) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
 
 From GitHub: unzip each zip into `Interface/AddOns`.
 
@@ -29,7 +42,9 @@ From GitHub: unzip each zip into `Interface/AddOns`.
 
 Everything here is made by DevTools `terrain_map` (`export_vagrantmaps.py <uiMapID>`, `dev/export_all.py`;
 dungeons: `painted_dungeons.py <floorID> ...`, then `export_dungeons.py`;
-`vagrantmaps_packs.py` holds the layout and the format version). Don't edit by hand.
+`vagrantmaps_packs.py` holds the layout, the default looks (`DEFAULT_LOOKS`) and the format version). Don't
+edit by hand. After a layout change, `dev/move_pack_looks.py` moves the pictures already made into their pack
+(renames only, with a manifest).
 
 Only the Lua and tocs are in git. The `.blp` pictures in each `Media/` folder are never committed: they come
 from the export.

@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Vagrant Maps Dungeons
-## Notes: The insides of dungeons and raids, floor by floor, in five painted looks. Needs Vagrant Maps.
+## Notes: The insides of dungeons and raids, floor by floor (the Cutaway look). Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Map

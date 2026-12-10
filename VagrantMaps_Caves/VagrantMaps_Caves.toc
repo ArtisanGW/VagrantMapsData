@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Vagrant Maps Caves
-## Notes: The insides of caves, shown while you are in one. Needs Vagrant Maps.
+## Notes: The insides of caves, shown while you are in one (the Rock look). Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Map
