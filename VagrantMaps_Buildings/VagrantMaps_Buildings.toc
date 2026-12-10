@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Vagrant Maps Buildings
-## Notes: The insides of buildings and their floors, shown while you are in one (the Timber look). Needs Vagrant Maps.
+## Notes: The insides of buildings and their floors, shown while you are in one (the Open look). Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Map

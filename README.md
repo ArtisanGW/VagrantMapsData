@@ -8,7 +8,7 @@ Vagrant Maps Data (needed):
 - `VagrantMaps_Data`: the painted map of each zone, its dungeon, fire and cave pins
 - `VagrantMaps_Dungeons`: the insides of dungeons and raids, floor by floor, in the Cutaway look
 - `VagrantMaps_Caves`: cave insides, in the Rock look (the minimap's in-cave view)
-- `VagrantMaps_Buildings`: building insides and floors, in the Timber look (the minimap's in-building view)
+- `VagrantMaps_Buildings`: building insides and floors, in the Open look (the minimap's in-building view)
 - `VagrantMaps_Climb`: climb paths
 
 Vagrant Maps Extras (optional):
@@ -16,7 +16,7 @@ Vagrant Maps Extras (optional):
 - `VagrantMaps_CaveLooks`: the other cave looks: the zone map's (Cutaway, Depth, Hill) and the minimap's
   (Parchment, Strata, Lantern, Washes)
 - `VagrantMaps_BuildingLooks`: the other building looks: the zone map's Cutaway and the minimap's Parchment
-  (`plan`)
+  (`plan`), Timber, Lamplit and Washes
 - `VagrantMaps_DungeonLooks`: the other dungeon looks: Parchment plan, Lamplit, Treasure map, Lantern
 - `VagrantMaps_Wireframe`: the wireframe map's outlines
 - `VagrantMaps_Trees`: colored trees: the Data pack's tiles with each tree in its own colors

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Data: the insides of dungeons and raids, floor by floor, in five painted looks (Vagrant Maps' Dungeon insides option)
+- Data: building insides in the Open look (the roof lifted off, the map around); Extras: Timber, Lamplit and Washes
 
 ## 1.0.1
 
