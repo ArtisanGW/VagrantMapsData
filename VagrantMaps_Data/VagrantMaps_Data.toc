@@ -52,6 +52,9 @@ Zones/Zone1455.lua
 Zones/Zone1456.lua
 Zones/Zone1457.lua
 Zones/Zone1458.lua
+Zones/Zone1459.lua
+Zones/Zone1460.lua
+Zones/Zone1461.lua
 Zones/Zone2482.lua
 Zones/Zone2521.lua
 Zones/Zone2548.lua
