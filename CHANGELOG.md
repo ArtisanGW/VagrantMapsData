@@ -4,7 +4,7 @@
 
 Needs Vagrant Maps 2.1.1 for the levels, the looks and the names (2.1.0 shows the lowest level).
 
-- Data: Undercity and Ironforge painted from the floor you walk on (no more roof), Undercity in three levels
+- Data: Undercity and Ironforge painted from the floor you walk on (no more roof), Undercity in three levels, and their quarters' names
 - Extras: the cities' other looks, in a new folder (VagrantMaps_CityLooks)
 
 ## 2.1.0
