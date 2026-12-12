@@ -30,17 +30,17 @@ pack.zones[1455] = {
     cityFloors = {
         { level = "lower", flatTiles = { plan = { }, lamplit = { }, treasure = { }, lantern = { }, }, },
     },
-    -- The names the maps write over the city (City names), where the game's zone map art writes them: a small
-    -- "the" above when the, cell, level (every city level when none), small.
+    -- The names the maps write over the city (City names), where the game's zone map art writes them: cell, level
+    -- (every city level when none), small.
     cityNames = {
-        { name = "Great Forge", the = true, row = 795.6, column = 878.9, small = false, },
-        { name = "Mystic Ward", the = true, row = 444.9, column = 351.1, small = false, },
-        { name = "Hall of Explorers", the = false, row = 388.0, column = 1404.4, small = false, },
-        { name = "Tinker Town", the = false, row = 859.5, column = 1302.7, small = false, },
-        { name = "Commons", the = true, row = 1108.3, column = 403.1, small = false, },
-        { name = "Military Ward", the = true, row = 1283.7, column = 1243.5, small = false, },
-        { name = "Forlorn Cavern", the = true, row = 255.3, column = 878.9, small = true, },
-        { name = "Deeprun Tram", the = true, row = 966.2, column = 1752.4, small = true, },
-        { name = "Gates of Ironforge", the = true, row = 1395.0, column = 209.0, small = true, },
+        { name = "Great Forge", row = 795.6, column = 878.9, small = false, },
+        { name = "Mystic Ward", row = 444.9, column = 351.1, small = false, },
+        { name = "Hall of Explorers", row = 388.0, column = 1404.4, small = false, },
+        { name = "Tinker Town", row = 859.5, column = 1302.7, small = false, },
+        { name = "Commons", row = 1108.3, column = 403.1, small = false, },
+        { name = "Military Ward", row = 1283.7, column = 1243.5, small = false, },
+        { name = "Forlorn Cavern", row = 255.3, column = 878.9, small = true, },
+        { name = "Deeprun Tram", row = 966.2, column = 1752.4, small = true, },
+        { name = "Gates of Ironforge", row = 1395.0, column = 209.0, small = true, },
     },
 }
