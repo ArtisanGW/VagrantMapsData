@@ -2,10 +2,11 @@
 
 ## 2.1.2
 
-Works with Vagrant Maps 2.1.1 and later.
+Works with Vagrant Maps 2.1.1 and later; 2.1.2 puts Darkspear Islands under the Battlegrounds checkbox, without fog of war like the other battlegrounds.
 
-- Data: Orgrimmar painted from the game's own city map (its streets, ramps and halls; no more canyon ledges drawn over them as a roof), with Ragefire Chasm's pin in the Cleft of Shadow. Ironforge's fire pin is back
-- Extras: Orgrimmar's other looks (VagrantMaps_CityLooks)
+- Data: Orgrimmar repainted in Durotar's reds: streets, roads, buildings and rock each their own wash, roofs and tarps cut away, no more canyon ledges drawn over the streets as a roof. The Cleft of Shadow is its own level (shown while you are in it), with Ragefire Chasm's pin. Ironforge's fire pin is back
+- Data: Darkspear Islands, the battleground
+- Extras: Orgrimmar's other looks (VagrantMaps_CityLooks); Darkspear Islands' trees, climb paths and wireframe
 
 ## 2.1.1
 

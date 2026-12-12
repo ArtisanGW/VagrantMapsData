@@ -10,3 +10,4 @@ Pack.lua
 Zones/Zone1454.lua
 Zones/Zone1455.lua
 Zones/Zone1458.lua
+Zones/Zone2524.lua
