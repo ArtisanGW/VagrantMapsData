@@ -1,5 +1,12 @@
 # Vagrant Maps packs
 
+## 2.1.2
+
+Works with Vagrant Maps 2.1.1 and later.
+
+- Data: Orgrimmar painted from the game's own city map (its streets, ramps and halls; no more canyon ledges drawn over them as a roof), with Ragefire Chasm's pin in the Cleft of Shadow. Ironforge's fire pin is back
+- Extras: Orgrimmar's other looks (VagrantMaps_CityLooks)
+
 ## 2.1.1
 
 Needs Vagrant Maps 2.1.1 for the levels, the looks and the names (2.1.0 shows the lowest level).
