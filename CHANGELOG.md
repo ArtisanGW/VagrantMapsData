@@ -1,5 +1,12 @@
 # Vagrant Maps packs
 
+## 2.1.0
+
+Needs Vagrant Maps 2.1.0 (no fog of war on the battlegrounds' maps).
+
+- Data: Warsong Gulch, Arathi Basin and Alterac Valley, with their caves, buildings and climb paths
+- Extras: their colored trees, cave and building looks, and wireframe outlines
+
 ## 2.0.0
 
 Pack format 2, needs Vagrant Maps 2.0.0 (Vagrant Maps 1.x does not read it).
