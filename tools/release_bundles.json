@@ -26,6 +26,7 @@
           "folders": [
             "VagrantMaps_CaveLooks",
             "VagrantMaps_BuildingLooks",
+            "VagrantMaps_CityLooks",
             "VagrantMaps_Trees",
             "VagrantMaps_Wireframe"
           ],
@@ -63,6 +64,7 @@
           "folders": [
             "VagrantMaps_CaveLooks",
             "VagrantMaps_BuildingLooks",
+            "VagrantMaps_CityLooks",
             "VagrantMaps_Trees",
             "VagrantMaps_Wireframe"
           ],
@@ -85,6 +87,7 @@
       "VagrantMaps_Climb",
       "VagrantMaps_CaveLooks",
       "VagrantMaps_BuildingLooks",
+      "VagrantMaps_CityLooks",
       "VagrantMaps_DungeonLooks",
       "VagrantMaps_Trees",
       "VagrantMaps_Wireframe"

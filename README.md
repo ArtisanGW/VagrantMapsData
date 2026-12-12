@@ -17,6 +17,7 @@ Vagrant Maps Extras (optional):
   (Parchment, Strata, Lantern, Washes)
 - `VagrantMaps_BuildingLooks`: the other building looks: the zone map's Cutaway and the minimap's Parchment
   (`plan`), Timber, Lamplit and Washes
+- `VagrantMaps_CityLooks`: Undercity's and Ironforge's other looks: Parchment plan, Lamplit, Treasure map, Lantern
 - `VagrantMaps_Wireframe`: the wireframe map's outlines
 - `VagrantMaps_Trees`: colored trees: the Data pack's tiles with each tree in its own colors
 

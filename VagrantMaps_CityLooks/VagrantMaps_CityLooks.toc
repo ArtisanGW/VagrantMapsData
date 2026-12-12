@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Vagrant Maps City Looks
+## Notes: More looks for the floors of Undercity and Ironforge. Needs Vagrant Maps.
+## Author: Artisan
+## Version: @project-version@
+## Category: Map
+## Dependencies: VagrantMaps_Data
+
+Pack.lua
+Zones/Zone1455.lua
+Zones/Zone1458.lua
