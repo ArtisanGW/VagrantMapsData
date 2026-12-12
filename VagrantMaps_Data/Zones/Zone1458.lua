@@ -99,15 +99,14 @@ pack.zones[1458] = {
             alliance = { { id = 43, x = 283.74, y = -2002.76, z = 194.74 }, { id = 6, x = -4821.78, y = -1155.44, z = 502.21 }, { id = 66, x = 931.32, y = -1430.11, z = 64.67 }, },
         },
     },
-    -- The names the zone map writes over the city (Show city names): cell, level (every city level when none),
-    -- small.
+    -- The names the maps write over the city (City names), where the game's zone map art writes them: a small
+    -- "the" above when the, cell, level (every city level when none), small.
     cityNames = {
-        { name = "War Quarter", row = 503.4, column = 1216.3, small = false, },
-        { name = "Magic Quarter", row = 509.0, column = 1985.5, small = false, },
-        { name = "Rogues' Quarter", row = 1278.1, column = 1988.2, small = false, },
-        { name = "The Apothecarium", row = 1247.8, column = 1236.1, small = false, },
-        { name = "Trade Quarter", row = 891.5, column = 1603.6, small = false, },
-        { name = "Sewers", row = 680.6, column = 603.8, small = false, },
-        { name = "Ruins of Lordaeron", row = 20.5, column = 1597.9, level = "ruins", small = true, },
+        { name = "War Quarter", the = true, row = 566.2, column = 1254.5, small = false, },
+        { name = "Magic Quarter", the = true, row = 566.2, column = 1989.8, small = false, },
+        { name = "Apothecarium", the = true, row = 1172.8, column = 1234.4, small = false, },
+        { name = "Rogues' Quarter", the = true, row = 1172.8, column = 2009.9, small = false, },
+        { name = "Sewers", the = true, row = 600.7, column = 401.4, small = true, },
+        { name = "Ruins of Lordaeron", the = true, row = 250.0, column = 1570.5, level = "ruins", small = true, },
     },
 }

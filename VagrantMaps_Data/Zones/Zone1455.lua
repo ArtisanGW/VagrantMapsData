@@ -30,19 +30,17 @@ pack.zones[1455] = {
     cityFloors = {
         { level = "lower", flatTiles = { plan = { }, lamplit = { }, treasure = { }, lantern = { }, }, },
     },
-    -- The names the zone map writes over the city (Show city names): cell, level (every city level when none),
-    -- small.
+    -- The names the maps write over the city (City names), where the game's zone map art writes them: a small
+    -- "the" above when the, cell, level (every city level when none), small.
     cityNames = {
-        { name = "The Great Forge", row = 786.0, column = 873.7, small = false, },
-        { name = "The Military Ward", row = 1302.8, column = 1224.6, small = false, },
-        { name = "The Mystic Ward", row = 350.8, column = 430.2, small = false, },
-        { name = "Hall of Explorers", row = 449.4, column = 1277.2, small = false, },
-        { name = "Tinker Town", row = 884.2, column = 1506.0, small = false, },
-        { name = "The Forlorn Cavern", row = 280.6, column = 881.7, small = false, },
-        { name = "The High Seat", row = 932.2, column = 745.3, small = false, },
-        { name = "Hall of Arms", row = 1530.4, column = 1413.0, small = false, },
-        { name = "The Library", row = 322.9, column = 1440.9, small = false, },
-        { name = "Hall of Mysteries", row = 206.6, column = 313.7, small = false, },
-        { name = "The Commons", row = 1077.0, column = 463.0, small = false, },
+        { name = "Great Forge", the = true, row = 795.6, column = 878.9, small = false, },
+        { name = "Mystic Ward", the = true, row = 444.9, column = 351.1, small = false, },
+        { name = "Hall of Explorers", the = false, row = 388.0, column = 1404.4, small = false, },
+        { name = "Tinker Town", the = false, row = 859.5, column = 1302.7, small = false, },
+        { name = "Commons", the = true, row = 1108.3, column = 403.1, small = false, },
+        { name = "Military Ward", the = true, row = 1283.7, column = 1243.5, small = false, },
+        { name = "Forlorn Cavern", the = true, row = 255.3, column = 878.9, small = true, },
+        { name = "Deeprun Tram", the = true, row = 966.2, column = 1752.4, small = true, },
+        { name = "Gates of Ironforge", the = true, row = 1395.0, column = 209.0, small = true, },
     },
 }
