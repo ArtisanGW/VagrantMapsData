@@ -58,7 +58,7 @@
           "project_id": "v63QmLGb",
           "requires": []
         },
-        "VagrantMapsExtras": {
+        "VagrantMapsExtrasWithCityLooks": {
           "title": "Vagrant Maps Extras",
           "folders": [
             "VagrantMaps_CaveLooks",
