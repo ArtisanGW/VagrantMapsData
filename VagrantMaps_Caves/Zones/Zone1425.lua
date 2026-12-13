@@ -4,6 +4,9 @@ pack.zones[1425] = {
     -- Cave insides (caveTilePath .. "cave" .. index .. "_" .. look), shown while the player is in the cave: the
     -- picture's top left cell, its side in cells (a square), the cave floor's box (where the player is inside),
     -- its exits (each mouth's cell and the cave pin's angle: the addon draws cave_exit there, the pin inverted).
+    -- passage: a city's roofed passage (Orgrimmar's gate tunnel), which the game counts as outdoors: it shows
+    -- while the player is over its floor even though IsIndoors() is false. subZone: the name the game shows when
+    -- the player enters it (GetSubZoneText), which shows it without the Tunnels setting.
     caveInsides = {
         { index = 1, row = 2150, column = 268, size = 256, floorTop = 2183, floorLeft = 299, floorBottom = 2254, floorRight = 385, exits = { { row = 2239.9, column = 311.7, angle = 323.0 }, { row = 2197.8, column = 373.7, angle = 143.0 }, } },
         { index = 2, row = 2449, column = 1569, size = 128, floorTop = 2479, floorLeft = 1599, floorBottom = 2516, floorRight = 1646, exits = { { row = 2506.6, column = 1632.7, angle = 71.5 }, } },

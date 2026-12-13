@@ -1,5 +1,19 @@
 # Vagrant Maps packs
 
+## 2.2.0
+
+Made for Vagrant Maps 2.2.0: it draws each city over its zone on the minimap, and puts Darkspear Islands under the Battlegrounds checkbox, without fog of war like the other battlegrounds.
+
+- Data: Orgrimmar repainted in Durotar's reds: streets, roads, buildings and rock each their own wash, roofs and tarps cut away, no more canyon ledges drawn over the streets as a roof. The Cleft of Shadow is its own level (shown while you are in it), with Ragefire Chasm's pin. Ironforge's fire pin is back
+- Data: Stormwind, Thunder Bluff and Darnassus repainted like Orgrimmar, in their own colors. The Trade District keeps its blue roofs
+- Data: city ground with more depth: tones that change from street to street, specks and small stones
+- Data: each city and its zone are one picture on both sides of the gate: no edge on the minimap, and the trees, huts and ponds outside the gate match the zone map
+- Data: houses in every zone drawn like the cities: a clean outline and a roof with its ridges
+- Data: Booty Bay's decks and house insides, and the tunnel from Stranglethorn as a cave passage
+- Data: Darkspear Islands, the battleground
+- Dungeons: Stratholme's houses get their roofs; stairs drawn; the floors above and below the one you are on shown pale; Zul'Farrak and the other open-air dungeons painted from their zone, with specks on the ground
+- Extras: Orgrimmar, Stormwind, Thunder Bluff and Darnassus in the other looks (VagrantMaps_CityLooks); Darkspear Islands' trees, climb paths and wireframe; the wireframe map redrawn: pale rounded lines round the ground you can walk on
+
 ## 2.1.1
 
 Needs Vagrant Maps 2.1.1 for the levels, the looks and the names (2.1.0 shows the lowest level).

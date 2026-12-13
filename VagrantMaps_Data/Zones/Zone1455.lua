@@ -17,9 +17,12 @@ pack.zones[1455] = {
     -- Tiles of one flat color, not shipped: the addon draws the color (red, green, blue, alpha).
     flatTiles = {
     },
+    -- Dungeon and raid entrances: where their pins go, in cells from the picture's top left.
     dungeons = {
     },
+    -- Campfires, bonfires, pyres and ground braziers: where their pins go, in cells from the picture's top left.
     fires = {
+        { row = 1247.5, column = 1390.3 },
     },
     caves = {
     },

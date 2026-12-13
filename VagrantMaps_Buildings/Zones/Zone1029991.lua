@@ -1,0 +1,21 @@
+-- Made by DevTools terrain_map/export_vagrantmaps.py 1029991; don't edit.
+local _, pack = ...
+pack.zones[1029991] = {
+    -- Building insides (buildingTilePath .. "building" .. index .. "_" .. floor .. "_" .. look; floor "ground"
+    -- or a number), shown while the player is in the building: the picture's top left cell, its side in cells (a
+    -- square), the floors' box (where the player is inside). With more floors: rooms (each one's floor number,
+    -- floor height in world yards and floor box in cells: the floor of the highest room under the player's feet
+    -- shows) and the flight masters whose distance tells the player's height (TaxiNodes ID, world x, y, z; best first).
+    buildingInsides = {
+        { index = 1, row = 208, column = 608, size = 42.666666666666664, floorTop = 216, floorLeft = 616, floorBottom = 237, floorRight = 637, rooms = { }, nodes = { } },
+        { index = 2, row = 55, column = 1099, size = 170.66666666666666, floorTop = 63, floorLeft = 1107, floorBottom = 133, floorRight = 1143, rooms = { { floor = 1, height = 27.1, top = 63.6, left = 1114.1, bottom = 91.3, right = 1142.4 }, { floor = 1, height = 34.2, top = 124.5, left = 1110.7, bottom = 132.8, right = 1117.2 }, { floor = 1, height = 34.3, top = 87.9, left = 1107.1, bottom = 128.3, right = 1141.9 }, { floor = 2, height = 36.3, top = 69.8, left = 1114.1, bottom = 89.5, right = 1131.8 }, { floor = 2, height = 39.0, top = 119.6, left = 1111.9, bottom = 126.1, right = 1121.9 }, { floor = 2, height = 41.1, top = 104.0, left = 1121.6, bottom = 115.0, right = 1140.0 }, { floor = 2, height = 41.1, top = 106.1, left = 1107.2, bottom = 126.3, right = 1125.0 }, { floor = 2, height = 41.1, top = 89.3, left = 1110.4, bottom = 107.3, right = 1126.3 }, { floor = 2, height = 44.1, top = 113.4, left = 1123.5, bottom = 129.8, right = 1138.2 }, { floor = 3, height = 44.9, top = 68.2, left = 1113.5, bottom = 90.8, right = 1129.3 }, }, nodes = { horde = { }, alliance = { }, } },
+        { index = 3, row = 119, column = 1016, size = 85.33333333333333, floorTop = 127, floorLeft = 1024, floorBottom = 158, floorRight = 1054, rooms = { }, nodes = { } },
+        { index = 4, row = 21, column = 1043, size = 85.33333333333333, floorTop = 29, floorLeft = 1051, floorBottom = 79, floorRight = 1104, rooms = { { floor = 1, height = 37.3, top = 52.4, left = 1057.3, bottom = 68.7, right = 1075.5 }, { floor = 1, height = 37.3, top = 57.8, left = 1071.9, bottom = 75.1, right = 1088.2 }, { floor = 1, height = 38.6, top = 29.8, left = 1051.0, bottom = 61.7, right = 1103.5 }, { floor = 2, height = 43.3, top = 73.1, left = 1074.6, bottom = 78.5, right = 1080.7 }, }, nodes = { horde = { }, alliance = { }, } },
+        { index = 5, row = 88, column = 983, size = 42.666666666666664, floorTop = 96, floorLeft = 991, floorBottom = 115, floorRight = 1011, rooms = { }, nodes = { } },
+        { index = 6, row = 346, column = 1931, size = 85.33333333333333, floorTop = 354, floorLeft = 1939, floorBottom = 389, floorRight = 1976, rooms = { }, nodes = { } },
+        { index = 7, row = 1325, column = 1768, size = 85.33333333333333, floorTop = 1333, floorLeft = 1776, floorBottom = 1371, floorRight = 1811, rooms = { { floor = 1, height = 43.6, top = 1353.8, left = 1776.9, bottom = 1370.4, right = 1794.2 }, { floor = 1, height = 43.6, top = 1349.3, left = 1789.7, bottom = 1366.2, right = 1806.3 }, { floor = 1, height = 44.0, top = 1336.6, left = 1784.5, bottom = 1354.9, right = 1801.8 }, { floor = 2, height = 48.4, top = 1348.3, left = 1789.7, bottom = 1368.3, right = 1810.1 }, { floor = 2, height = 48.4, top = 1334.0, left = 1783.9, bottom = 1353.8, right = 1804.6 }, }, nodes = { horde = { }, alliance = { }, } },
+        { index = 8, row = 857, column = 1284, size = 42.666666666666664, floorTop = 865, floorLeft = 1292, floorBottom = 888, floorRight = 1315, rooms = { }, nodes = { } },
+        { index = 9, row = 677, column = 994, size = 85.33333333333333, floorTop = 685, floorLeft = 1002, floorBottom = 717, floorRight = 1029, rooms = { }, nodes = { } },
+        { index = 10, row = 854, column = 928, size = 42.666666666666664, floorTop = 862, floorLeft = 936, floorBottom = 886, floorRight = 960, rooms = { }, nodes = { } },
+    },
+}

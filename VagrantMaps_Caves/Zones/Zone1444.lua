@@ -4,6 +4,9 @@ pack.zones[1444] = {
     -- Cave insides (caveTilePath .. "cave" .. index .. "_" .. look), shown while the player is in the cave: the
     -- picture's top left cell, its side in cells (a square), the cave floor's box (where the player is inside),
     -- its exits (each mouth's cell and the cave pin's angle: the addon draws cave_exit there, the pin inverted).
+    -- passage: a city's roofed passage (Orgrimmar's gate tunnel), which the game counts as outdoors: it shows
+    -- while the player is over its floor even though IsIndoors() is false. subZone: the name the game shows when
+    -- the player enters it (GetSubZoneText), which shows it without the Tunnels setting.
     caveInsides = {
         { index = 1, row = 4194, column = 2486, size = 512, floorTop = 4227, floorLeft = 2519, floorBottom = 4569, floorRight = 2888, exits = { { row = 4236.5, column = 2662.6, angle = 210.0 }, } },
         { index = 2, row = 348, column = 3929, size = 512, floorTop = 380, floorLeft = 3960, floorBottom = 614, floorRight = 4150, exits = { { row = 393.2, column = 4013.7, angle = 207.0 }, } },
@@ -23,5 +26,6 @@ pack.zones[1444] = {
         { index = 16, row = 5112, column = 9173, size = 512, floorTop = 5198, floorLeft = 9203, floorBottom = 5323, floorRight = 9299, exits = { { row = 5287.9, column = 9220.7, angle = 276.5 }, } },
         { index = 17, row = 4854, column = 9186, size = 256, floorTop = 4885, floorLeft = 9216, floorBottom = 4980, floorRight = 9299, exits = { { row = 4896.9, column = 9232.9, angle = 239.5 }, } },
         { index = 18, row = 4744, column = 9158, size = 256, floorTop = 4779, floorLeft = 9189, floorBottom = 4935, floorRight = 9299, exits = { { row = 4920.6, column = 9202.4, angle = 313.5 }, } },
+        { index = 19, row = 2095, column = 5458, size = 256, floorTop = 2124, floorLeft = 5488, floorBottom = 2285, floorRight = 5648, passage = true, exits = { { row = 2282.0, column = 5535.0, angle = 89.5 }, { row = 2158.6, column = 5648.1, angle = 89.5 }, } },
     },
 }

@@ -8,9 +8,8 @@ pack.zones[1454] = {
     -- while the player is over its floor even though IsIndoors() is false. subZone: the name the game shows when
     -- the player enters it (GetSubZoneText), which shows it without the Tunnels setting.
     caveInsides = {
-        { index = 1, row = 879, column = 1202, size = 512, floorTop = 909, floorLeft = 1232, floorBottom = 1097, floorRight = 1497, exits = { { row = 1019.3, column = 1480.3, angle = 45.0 }, } },
-        { index = 2, row = 983, column = 833, size = 256, floorTop = 1013, floorLeft = 863, floorBottom = 1126, floorRight = 969, passage = true, exits = { { row = 1124.7, column = 887.8, angle = 7.0 }, { row = 1015.5, column = 946.1, angle = 187.0 }, } },
-        { index = 3, row = 435, column = 1082, size = 256, floorTop = 466, floorLeft = 1113, floorBottom = 532, floorRight = 1203, passage = true, exits = { { row = 499.0, column = 1118.0, angle = 304.0 }, { row = 500.5, column = 1199.0, angle = 124.0 }, } },
-        { index = 4, row = 475, column = 724, size = 512, floorTop = 507, floorLeft = 754, floorBottom = 720, floorRight = 1050, passage = true, subZone = "Cleft of Shadow", exits = { { row = 708.1, column = 763.2, angle = 230.5 }, { row = 517.9, column = 953.7, angle = 121.0 }, } },
+        { index = 1, row = 2407.5, column = 2635.5, size = 1280.0, floorTop = 2482.5, floorLeft = 2710.5, floorBottom = 2952.5, floorRight = 3373.0, exits = { { row = 2758.2, column = 3331.2, angle = 45.0 }, } },
+        { index = 2, row = 2667.5, column = 1713.0, size = 640.0, floorTop = 2742.5, floorLeft = 1788.0, floorBottom = 3025.0, floorRight = 2053.0, passage = true, exits = { { row = 3021.8, column = 1850.0, angle = 7.0 }, { row = 2748.8, column = 1995.7, angle = 187.0 }, } },
+        { index = 3, row = 1297.5, column = 2335.5, size = 640.0, floorTop = 1375.0, floorLeft = 2413.0, floorBottom = 1540.0, floorRight = 2638.0, passage = true, exits = { { row = 1457.5, column = 2425.5, angle = 304.0 }, { row = 1461.3, column = 2628.0, angle = 124.0 }, } },
     },
 }
