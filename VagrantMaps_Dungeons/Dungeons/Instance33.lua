@@ -58,11 +58,11 @@ pack.dungeons[33] = {
             cellSize = 0.4, worldTop = 0, firstRow = 372.9047133291444, firstColumn = -5831.398171575195,
             width = 324, height = 410, tileSize = 256, tileRows = 2, tileColumns = 2,
             flat = {
-                plan = "1_1",
-                lamplit = "1_1",
-                cutaway = "1_1",
-                treasure = "1_1",
-                lantern = "1_1",
+                plan = "",
+                lamplit = "",
+                cutaway = "",
+                treasure = "",
+                lantern = "",
             },
             boxes = {
                 { -293.55, 2288.07, 81.33, -272.92, 2313.36, 100.56 },
@@ -139,11 +139,11 @@ pack.dungeons[33] = {
             cellSize = 0.4, worldTop = 0, firstRow = 108.26949507045147, firstColumn = -5562.405829806853,
             width = 335, height = 389, tileSize = 256, tileRows = 2, tileColumns = 2,
             flat = {
-                plan = "1_1",
-                lamplit = "1_1",
-                cutaway = "1_1",
-                treasure = "1_1",
-                lantern = "1_1",
+                plan = "",
+                lamplit = "",
+                cutaway = "",
+                treasure = "",
+                lantern = "",
             },
             boxes = {
                 { -176.62, 2174.17, 150.24, -154.76, 2204.54, 160.13 },

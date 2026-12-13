@@ -11,11 +11,11 @@ pack.dungeons[48] = {
             cellSize = 0.4, worldTop = 0, firstRow = 163.175, firstColumn = -1116.9537425149697,
             width = 1240, height = 1586, tileSize = 256, tileRows = 7, tileColumns = 5,
             flat = {
-                plan = "0_0 0_1 5_0 6_0 6_3 6_4",
-                lamplit = "0_0 0_1 5_0 6_0 6_3 6_4",
-                cutaway = "0_0 0_1 5_0 6_0 6_3 6_4",
-                treasure = "0_0 0_1 5_0 6_0 6_3 6_4",
-                lantern = "0_0 0_1 5_0 6_0 6_3 6_4",
+                plan = "0_0 0_1 5_0 6_0",
+                lamplit = "0_0 0_1 5_0 6_0",
+                cutaway = "0_0 0_1 5_0 6_0",
+                treasure = "0_0 0_1 5_0 6_0",
+                lantern = "0_0 0_1 5_0 6_0",
             },
             boxes = {
                 { -136.8, 111.27, -47.6, -76.82, 172.04, -29.86 },
@@ -39,11 +39,11 @@ pack.dungeons[48] = {
             cellSize = 0.4, worldTop = 0, firstRow = 788.175, firstColumn = -367.66017964071864,
             width = 1004, height = 1465, tileSize = 256, tileRows = 6, tileColumns = 4,
             flat = {
-                plan = "0_2 0_3 1_0 1_3 2_0 2_3 4_0 5_0",
-                lamplit = "0_2 0_3 1_0 1_3 2_0 2_3 4_0 5_0",
-                cutaway = "0_2 0_3 1_0 1_3 2_0 2_3 4_0 5_0",
-                treasure = "0_2 0_3 1_0 1_3 2_0 2_3 4_0 5_0",
-                lantern = "0_2 0_3 1_0 1_3 2_0 2_3 4_0 5_0",
+                plan = "0_2 0_3 1_3 2_3 4_0 5_0",
+                lamplit = "0_2 0_3 1_3 2_3 4_0 5_0",
+                cutaway = "0_2 0_3 1_3 2_3 4_0 5_0",
+                treasure = "0_2 0_3 1_3 2_3 4_0 5_0",
+                lantern = "0_2 0_3 1_3 2_3 4_0 5_0",
             },
             boxes = {
                 { -653.03, -53.76, -29.51, -591.86, -1.23, -6.65 },

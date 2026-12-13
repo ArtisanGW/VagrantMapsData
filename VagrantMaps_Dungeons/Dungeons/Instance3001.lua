@@ -13,7 +13,7 @@ pack.dungeons[3001] = {
             flat = {
                 plan = "9_0 9_1",
                 lamplit = "9_0 9_1",
-                cutaway = "9_0 9_1",
+                cutaway = "",
                 treasure = "9_0 9_1",
                 lantern = "9_0 9_1",
             },
