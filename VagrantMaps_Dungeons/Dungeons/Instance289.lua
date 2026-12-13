@@ -52,11 +52,11 @@ pack.dungeons[289] = {
             cellSize = 0.4, worldTop = 0, firstRow = -758.7655985559361, firstColumn = -568.933439497674,
             width = 878, height = 681, tileSize = 256, tileRows = 3, tileColumns = 4,
             flat = {
-                plan = "0_0 2_3",
-                lamplit = "0_0 2_3",
-                cutaway = "0_0 2_3",
-                treasure = "0_0 2_3",
-                lantern = "0_0 2_3",
+                plan = "2_3",
+                lamplit = "2_3",
+                cutaway = "2_3",
+                treasure = "2_3",
+                lantern = "2_3",
             },
             boxes = {
                 { 52.69, 128.06, 91.9, 166.25, 205.11, 123.57 },
