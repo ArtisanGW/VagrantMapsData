@@ -26,7 +26,6 @@
           "folders": [
             "VagrantMaps_CaveLooks",
             "VagrantMaps_BuildingLooks",
-            "VagrantMaps_CityLooks",
             "VagrantMaps_Trees",
             "VagrantMaps_Wireframe"
           ],
@@ -37,7 +36,7 @@
         },
         "VagrantMapsDungeonLooks": {
           "title": "Vagrant Maps Dungeon Looks",
-          "folders": ["VagrantMaps_DungeonLooks"],
+          "folders": ["VagrantMaps_DungeonLooks", "VagrantMaps_CityLooks"],
           "project_id": "1866161",
           "slug": "vagrant-dungeons-looks",
           "requires": ["VagrantMapsData"],

@@ -12,7 +12,8 @@ Made for Vagrant Maps 2.2.0: it draws each city over its zone on the minimap, an
 - Data: Booty Bay's decks and house insides, and the tunnel from Stranglethorn as a cave passage
 - Data: Darkspear Islands, the battleground
 - Dungeons: Stratholme's houses get their roofs; stairs drawn; the floors above and below the one you are on shown pale; Zul'Farrak and the other open-air dungeons painted from their zone, with specks on the ground
-- Extras: Orgrimmar, Stormwind, Thunder Bluff and Darnassus in the other looks (VagrantMaps_CityLooks); Darkspear Islands' trees, climb paths and wireframe; the wireframe map redrawn: pale rounded lines round the ground you can walk on
+- Dungeon Looks: now also the cities' other looks (VagrantMaps_CityLooks, moved out of Extras on CurseForge, which got too big), with Orgrimmar, Stormwind, Thunder Bluff and Darnassus
+- Extras: Darkspear Islands' trees, climb paths and wireframe; the wireframe map redrawn: pale rounded lines round the ground you can walk on
 
 ## 2.1.1
 

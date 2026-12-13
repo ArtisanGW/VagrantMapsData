@@ -17,13 +17,14 @@ Vagrant Maps Extras (optional):
   (Parchment, Strata, Lantern, Washes)
 - `VagrantMaps_BuildingLooks`: the other building looks: the zone map's Cutaway and the minimap's Parchment
   (`plan`), Timber, Lamplit and Washes
-- `VagrantMaps_CityLooks`: Undercity's and Ironforge's other looks: Parchment plan, Lamplit, Treasure map, Lantern
 - `VagrantMaps_Wireframe`: the wireframe map's outlines
 - `VagrantMaps_Trees`: colored trees: the Data pack's tiles with each tree in its own colors
 
 Vagrant Maps Dungeon Looks (optional, its own project):
 
 - `VagrantMaps_DungeonLooks`: the other dungeon looks: Parchment plan, Lamplit, Treasure map, Lantern
+- `VagrantMaps_CityLooks`: the cities' other looks (on CurseForge; in Extras on Wago): Extras alone is near
+  CurseForge's size limit
 
 A looks pack holds pictures only (its zone files are empty, so the addon gets its pictures path for each zone);
 the insides' Lua, the flat tiles of every dungeon look included, stays in the default pack.
@@ -39,7 +40,7 @@ Every pack but Data has `## Dependencies: VagrantMaps_Data` (not `VagrantMaps`, 
 | Vagrant Maps (the addon) | [project 1863043](https://www.curseforge.com/projects/1863043) | [RNL4yDNo](https://addons.wago.io/addons/RNL4yDNo) | [releases](https://github.com/ArtisanGW/VagrantMaps/releases) |
 | Vagrant Maps Data (needed; zones, climb paths, and the insides in their default look) | [CurseForge](https://www.curseforge.com/projects/1863070) | [v63QmLGb](https://addons.wago.io/addons/v63QmLGb) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
 | Vagrant Maps Extras (the caves' and buildings' other looks, colored trees, wireframe) | [CurseForge](https://www.curseforge.com/projects/1863108) | [n6VY53Nd](https://addons.wago.io/addons/n6VY53Nd) | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
-| Vagrant Maps Dungeon Looks (the dungeons' other looks) | [CurseForge](https://www.curseforge.com/wow/addons/vagrant-dungeons-looks) | none | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
+| Vagrant Maps Dungeon Looks (the dungeons' and cities' other looks) | [CurseForge](https://www.curseforge.com/wow/addons/vagrant-dungeons-looks) | none | [releases](https://github.com/ArtisanGW/VagrantMapsData/releases): one zip per pack |
 
 From GitHub: unzip each zip into `Interface/AddOns`.
 
