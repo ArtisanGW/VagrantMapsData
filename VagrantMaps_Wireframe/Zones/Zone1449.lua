@@ -1,11 +1,17 @@
 -- Made by DevTools terrain_map/export_vagrantmaps.py 1449; don't edit.
 local _, pack = ...
 pack.zones[1449] = {
-    -- The wireframe map's outline tiles (outlineTilePath .. "outline_" .. key): a grid of their own, each tile
-    -- outlineTileSize cells wide; the flat ones (one color) not shipped.
-    outlineTileSize = 2048,
+    -- The wireframe map's tiles (outlineTilePath .. "outline_" .. key: lines, hatching and roads; .. "ground_"
+    -- .. key: the walkable ground's fill): grids of their own, each tile outlineTileSize (groundTileSize) cells
+    -- wide; the flat ones (one color) not shipped.
+    outlineTileSize = 2048.0,
     outlineTileRows = 2,
     outlineTileColumns = 3,
     outlineFlatTiles = {
+    },
+    groundTileSize = 4096.0,
+    groundTileRows = 1,
+    groundTileColumns = 2,
+    groundFlatTiles = {
     },
 }

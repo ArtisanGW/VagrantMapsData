@@ -7,6 +7,7 @@ pack.zones[1440] = {
         ["1_1"] = true,
         ["1_3"] = true,
         ["1_4"] = true,
+        ["1_6"] = true,
         ["2_1"] = true,
         ["2_2"] = true,
         ["2_3"] = true,

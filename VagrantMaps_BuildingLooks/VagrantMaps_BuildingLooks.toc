@@ -7,6 +7,9 @@
 ## Dependencies: VagrantMaps_Data, VagrantMaps_Buildings
 
 Pack.lua
+Zones/Zone219.lua
+Zones/Zone233.lua
+Zones/Zone247.lua
 Zones/Zone1411.lua
 Zones/Zone1412.lua
 Zones/Zone1413.lua
@@ -62,3 +65,10 @@ Zones/Zone2524.lua
 Zones/Zone2548.lua
 Zones/Zone2652.lua
 Zones/Zone2665.lua
+Zones/Zone1029591.lua
+Zones/Zone1029701.lua
+Zones/Zone1029741.lua
+Zones/Zone1029981.lua
+Zones/Zone1029991.lua
+Zones/Zone1030011.lua
+Zones/Zone1030391.lua

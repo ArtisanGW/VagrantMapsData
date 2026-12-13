@@ -8,7 +8,7 @@ pack.zones[1456] = {
     -- while the player is over its floor even though IsIndoors() is false. subZone: the name the game shows when
     -- the player enters it (GetSubZoneText), which shows it without the Tunnels setting.
     caveInsides = {
-        { index = 1, row = 132, column = 284, size = 256, floorTop = 163, floorLeft = 314, floorBottom = 324, floorRight = 445, exits = { { row = 313.7, column = 429.6, angle = 85.5 }, } },
-        { index = 2, row = 810, column = 191, size = 128, floorTop = 840, floorLeft = 223, floorBottom = 875, floorRight = 270, exits = { { row = 864.6, column = 256.3, angle = 79.0 }, } },
+        { index = 1, row = 168.5, column = 560.0, size = 640.0, floorTop = 246.0, floorLeft = 635.0, floorBottom = 648.5, floorRight = 962.5, exits = { { row = 622.6, column = 924.0, angle = 85.5 }, } },
+        { index = 2, row = 1863.5, column = 327.5, size = 320.0, floorTop = 1938.5, floorLeft = 407.5, floorBottom = 2026.0, floorRight = 525.0, exits = { { row = 2000.1, column = 490.6, angle = 79.0 }, } },
     },
 }
