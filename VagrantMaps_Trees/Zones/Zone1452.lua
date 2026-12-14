@@ -3,7 +3,6 @@ local _, pack = ...
 pack.zones[1452] = {
     -- The tiles with colored trees (treeTilePath .. "trees_" .. key), drawn in place of the Data pack's.
     treeTiles = {
-        ["0_1"] = true,
         ["0_2"] = true,
         ["0_3"] = true,
         ["0_4"] = true,
