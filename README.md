@@ -73,15 +73,19 @@ its version tag is pushed.)
 - `--bundle <name>`, `--site curseforge|wago`: only that bundle or site; `--no-bundles`: skip the
   CurseForge/Wago part; `--no-github`: skip the GitHub release part; `--version`; `--help`
 
-The version is the newest `## Major.Minor.Patch` of `CHANGELOG.md` (the same as the Vagrant Maps release it
-goes with); that file is the changelog shown on both sites. A real run needs everything committed and pushed.
+Each CurseForge project has its own hand-written changelog: `CHANGELOG-Data.md`, `CHANGELOG-Extras.md`,
+`CHANGELOG-DungeonLooks.md` (a bundle's `changelog` in `release_bundles.json`; Wago's Extras uses the Extras
+one). A bundle's version is the newest `## Major.Minor.Patch` of its changelog (the same as the Vagrant Maps
+release it goes with), and that file is its changelog on both sites. The GitHub release takes the newest of
+these versions. `--version` sets one version for all, and each changelog must have it. A real run needs
+everything committed and pushed.
 
 `tools/release_bundles.json` says what goes where:
 
 - `sites`: for `curseforge` and for `wago`, its bundles: bundle name -> pack `folders` -> that site's
-  `project_id`. Every pack folder is in exactly one bundle per site, or in that site's `without_project`
-  (no project there for it: Dungeon Looks has none on Wago). To split a bundle (one project per
-  pack), replace it by one bundle per folder, each with its own project id: nothing else changes.
+  `project_id`, and its `changelog`. Every pack folder is in exactly one bundle per site, or in that site's
+  `without_project` (no project there for it: Dungeon Looks has none on Wago). To split a bundle (one
+  project per pack), replace it by one bundle per folder, each with its own project id and changelog.
 - `requires`: the bundles (same site) a bundle needs. The tocs' `## Dependencies` must come with them, and on
   CurseForge they become required relations (by `slug`); `extra_relations` adds projects released elsewhere
   (Vagrant Maps itself). Wago's upload takes no relations: set them on the project's page.

@@ -1,5 +1,4 @@
 {
-  "changelog": "CHANGELOG.md",
   "held_back": [],
   "game_by_interface_thousands": {
     "16": { "curseforge_game_version_type_id": 88568, "wago_flavor": "forever" }
@@ -9,6 +8,7 @@
       "bundles": {
         "VagrantMapsData": {
           "title": "Vagrant Maps Data",
+          "changelog": "CHANGELOG-Data.md",
           "folders": [
             "VagrantMaps_Data",
             "VagrantMaps_Dungeons",
@@ -23,6 +23,7 @@
         },
         "VagrantMapsExtras": {
           "title": "Vagrant Maps Extras",
+          "changelog": "CHANGELOG-Extras.md",
           "folders": [
             "VagrantMaps_CaveLooks",
             "VagrantMaps_BuildingLooks",
@@ -36,6 +37,7 @@
         },
         "VagrantMapsDungeonLooks": {
           "title": "Vagrant Maps Dungeon Looks",
+          "changelog": "CHANGELOG-DungeonLooks.md",
           "folders": ["VagrantMaps_DungeonLooks", "VagrantMaps_CityLooks"],
           "project_id": "1866161",
           "slug": "vagrant-dungeons-looks",
@@ -48,6 +50,7 @@
       "bundles": {
         "VagrantMapsData": {
           "title": "Vagrant Maps Data",
+          "changelog": "CHANGELOG-Data.md",
           "folders": [
             "VagrantMaps_Data",
             "VagrantMaps_Dungeons",
@@ -60,6 +63,7 @@
         },
         "VagrantMapsExtrasWithCityLooks": {
           "title": "Vagrant Maps Extras",
+          "changelog": "CHANGELOG-Extras.md",
           "folders": [
             "VagrantMaps_CaveLooks",
             "VagrantMaps_BuildingLooks",

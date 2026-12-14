@@ -5,8 +5,8 @@ The pictures (.blp) are not in git, so GitHub Actions can't build these zips: th
 that has them. (Vagrant Maps itself, code only, is released by its own repository's workflow.) What goes
 where is in release_bundles.json, next to this file:
 
-- sites: for CurseForge and for Wago, its bundles: bundle name -> pack folders -> that site's project.
-  Splitting a bundle (one project per pack) is an edit of that list, nothing else.
+- sites: for CurseForge and for Wago, its bundles: bundle name -> pack folders -> that site's project, and
+  its changelog. Splitting a bundle (one project per pack) is an edit of that list, nothing else.
 - github: the assets of a GitHub release of this repository: one zip per pack folder, and the bundles' zips
   (Wago makes its versions from them: its own upload refuses big files)
 
@@ -119,7 +119,7 @@ def read_token(keys_folder, site, bundle_name):
 
 def load_config(config_path):
     config = json.loads(pathlib.Path(config_path).read_text())
-    for key in ("changelog", "game_by_interface_thousands", "sites", "github"):
+    for key in ("game_by_interface_thousands", "sites", "github"):
         if key not in config:
             raise ReleaseError(f"{config_path}: no \"{key}\"")
     return config
@@ -134,7 +134,7 @@ def pack_folders(data_root):
 def check_config(config, data_root):
     """The config's own rules. On each site every pack folder is in exactly one bundle, or in the site's
     "without_project" (no project there for it, on purpose), and a bundle only requires bundles of its site.
-    A bundle name means the same folders on every site (one zip per name). A held back pack folder
+    A bundle name means the same folders and changelog on every site (one zip per name). A held back pack folder
     ("held_back": released later) is in no bundle and not on GitHub."""
     problems = []
     held_back = config.get("held_back", [])
@@ -143,6 +143,7 @@ def check_config(config, data_root):
             problems.append(f"held_back: {folder_name} is not a pack folder of {data_root}")
     packs = [folder_name for folder_name in pack_folders(data_root) if folder_name not in held_back]
     folders_of_bundle = {}
+    changelog_of_bundle = {}
     for site in config["sites"]:
         if site not in SITES:
             problems.append(f"unknown site {site}")
@@ -151,12 +152,17 @@ def check_config(config, data_root):
         bundle_of_folder = {}
         for bundle_name, bundle in bundles.items():
             where = f"{site} bundle {bundle_name}"
-            for key in ("title", "folders", "project_id", "requires"):
+            for key in ("title", "folders", "project_id", "requires", "changelog"):
                 if key not in bundle:
                     problems.append(f"{where}: no \"{key}\"")
             folders = bundle.get("folders", [])
             if folders_of_bundle.setdefault(bundle_name, folders) != folders:
                 problems.append(f"{where}: other folders than the bundle of that name on another site (rename it)")
+            changelog = bundle.get("changelog")
+            if changelog_of_bundle.setdefault(bundle_name, changelog) != changelog:
+                problems.append(f"{where}: other changelog than the bundle of that name on another site")
+            if changelog and not (data_root / changelog).is_file():
+                problems.append(f"{where}: no changelog {data_root / changelog}")
             for folder_name in folders:
                 if folder_name in bundle_of_folder:
                     problems.append(f"{site}: {folder_name} is in two bundles")
@@ -187,8 +193,6 @@ def check_config(config, data_root):
             problems.append(f"github: {folder_name} is held back")
         elif folder_name not in packs:
             problems.append(f"github: {folder_name} is not a pack folder of {data_root}")
-    if not (data_root / config["changelog"]).is_file():
-        problems.append(f"no changelog {data_root / config['changelog']}")
     if problems:
         raise ReleaseError("release_bundles.json:\n  " + "\n  ".join(problems))
 
@@ -200,6 +204,12 @@ def all_bundles(config):
         for bundle_name, bundle in config["sites"][site]["bundles"].items():
             bundles[bundle_name] = bundle["folders"]
     return bundles
+
+
+def bundle_changelog(config, bundle_name):
+    for site in config["sites"]:
+        if bundle_name in config["sites"][site]["bundles"]:
+            return config["sites"][site]["bundles"][bundle_name]["changelog"]
 
 
 def folders_installed_with(bundles, bundle_name):
@@ -350,6 +360,10 @@ def changelog_version(changelog_path):
     if not match:
         raise ReleaseError(f"{changelog_path}: no \"## Major.Minor.Patch\" heading")
     return match.group(1)
+
+
+def newest_version(versions):
+    return max(versions, key=lambda version: [int(number) for number in re.findall(r"\d+", version)[:3]])
 
 
 def read_changelog(changelog_path, version):
@@ -606,7 +620,8 @@ def check_github_sizes(config, zip_paths):
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(description="Build, check and upload the Vagrant Maps pack zips. "
                                                  "Without --upload or --github-release nothing leaves this computer.")
-    parser.add_argument("--version", help="the release version (default: the newest in CHANGELOG.md)")
+    parser.add_argument("--version", help="the release version (default: each bundle's newest in its own changelog; "
+                                          "GitHub: the newest of them)")
     parser.add_argument("--bundle", action="append", help="only this bundle (repeatable; default: all)")
     parser.add_argument("--site", action="append", choices=SITES, help="only this site (repeatable; default: all)")
     parser.add_argument("--upload", action="store_true", help="upload the bundles to CurseForge and Wago")
@@ -669,6 +684,7 @@ def site_plans(config, options, bundle_name, interfaces, dependencies, version, 
 
 def release_bundle(config, options, data_root, output, bundle_name, folders, version, changelog):
     print(f"\n{bundle_name}: {', '.join(folders)}")
+    print(f"  version {version}, notes from {bundle_changelog(config, bundle_name)}")
     entries = bundle_entries(folders, data_root)
     zip_path = build_zip(output / bundle_zip_name(bundle_name, version), entries, version)
     interfaces, dependencies = check_zip(zip_path, folders, version)
@@ -738,20 +754,28 @@ def main(arguments=None):
         for bundle_name in options.bundle or []:
             if bundle_name not in bundles:
                 raise ReleaseError(f"no bundle {bundle_name} in {options.config}")
-        version = (options.version or changelog_version(data_root / config["changelog"])).lstrip("v")
-        changelog = read_changelog(data_root / config["changelog"], version)
+        # Each bundle's version and notes come from its own changelog.
+        releases = {}
+        for bundle_name in bundles:
+            changelog_path = data_root / bundle_changelog(config, bundle_name)
+            version = (options.version or changelog_version(changelog_path)).lstrip("v")
+            releases[bundle_name] = (version, changelog_path)
+        bundle_names = [] if options.no_bundles else options.bundle or list(bundles)
+        notes = {name: read_changelog(releases[name][1], releases[name][0]) for name in bundle_names}
+        github_version = newest_version([version for version, _ in releases.values()])
         output = (options.output or data_root / ".release").resolve()
         real = [name for name, wanted in (("CurseForge + Wago upload", options.upload),
                                           ("GitHub release", options.github_release)) if wanted]
         if real:
             check_repository_ready(data_root)
-        print(f"Vagrant Maps packs {version}: {' and '.join(real) if real else 'dry run, nothing is uploaded'}")
+        print(f"Vagrant Maps packs: {' and '.join(real) if real else 'dry run, nothing is uploaded'}")
         print(f"Zips in {output}")
         if not options.no_bundles:
-            for bundle_name in options.bundle or list(bundles):
-                release_bundle(config, options, data_root, output, bundle_name, bundles[bundle_name], version, changelog)
+            for bundle_name in bundle_names:
+                release_bundle(config, options, data_root, output, bundle_name, bundles[bundle_name],
+                               releases[bundle_name][0], notes[bundle_name])
         if not options.no_github:
-            release_github(config, options, data_root, output, version)
+            release_github(config, options, data_root, output, github_version)
         print("\nDone.")
         return 0
     except ReleaseError as error:

@@ -42,8 +42,10 @@ def make_pack(root, name, dependencies=None):
 
 def fixture_config(extras_requires=("VagrantMapsData",)):
     def site(with_slug):
-        data = {"title": "Vagrant Maps Data", "folders": ["VagrantMaps_Data"], "project_id": None, "requires": []}
-        extras = {"title": "Vagrant Maps Extras", "folders": ["VagrantMaps_Caves", "VagrantMaps_Climb"],
+        data = {"title": "Vagrant Maps Data", "changelog": "CHANGELOG-Data.md", "folders": ["VagrantMaps_Data"],
+                "project_id": None, "requires": []}
+        extras = {"title": "Vagrant Maps Extras", "changelog": "CHANGELOG-Extras.md",
+                  "folders": ["VagrantMaps_Caves", "VagrantMaps_Climb"],
                   "project_id": None, "requires": list(extras_requires)}
         if with_slug:
             data.update(slug="vagrant-maps-data", extra_relations=[])
@@ -51,7 +53,6 @@ def fixture_config(extras_requires=("VagrantMapsData",)):
                           extra_relations=[{"slug": "vagrant-maps", "type": "requiredDependency"}])
         return {"bundles": {"VagrantMapsData": data, "VagrantMapsExtras": extras}}
     return {
-        "changelog": "CHANGELOG.md",
         "game_by_interface_thousands": {"16": {"curseforge_game_version_type_id": 88568, "wago_flavor": "forever"}},
         "sites": {"curseforge": site(True), "wago": site(False)},
         "github": {"repository": "Someone/Packs", "addon_repository": "Someone/Addon", "title": "Packs",
@@ -69,7 +70,8 @@ class FixtureCase(unittest.TestCase):
         make_pack(self.root, "Caves", "VagrantMaps_Data")
         make_pack(self.root, "Climb", "VagrantMaps_Data")
         write(self.root / ".gitignore", "*.blp\n*.tga\n.release/\n")
-        write(self.root / "CHANGELOG.md", "# Packs\n\n## 1.2.3\n\n- Something\n")
+        write(self.root / "CHANGELOG-Data.md", "# Data\n\n## 1.2.3\n\n- Something\n")
+        write(self.root / "CHANGELOG-Extras.md", "# Extras\n\n## 1.2.3\n\n- Something else\n")
         self.config_path = self.root / "tools" / "release_bundles.json"
         self.write_config(fixture_config())
         for command in (["init", "-q"], ["add", "-A"],
@@ -262,7 +264,8 @@ class DryRunTests(FixtureCase):
         bundles = config["sites"]["wago"]["bundles"]
         del bundles["VagrantMapsExtras"]
         for name in ("Caves", "Climb"):
-            bundles[f"VagrantMaps{name}"] = {"title": name, "folders": [f"VagrantMaps_{name}"],
+            bundles[f"VagrantMaps{name}"] = {"title": name, "changelog": "CHANGELOG-Extras.md",
+                                              "folders": [f"VagrantMaps_{name}"],
                                               "project_id": None, "requires": ["VagrantMapsData"]}
         self.write_config(config)
         code, printed = self.run_tool("--no-github")
@@ -273,6 +276,32 @@ class DryRunTests(FixtureCase):
         self.assertEqual({name.split("/")[0] for name in self.zip_names("VagrantMapsCaves-1.2.3.zip")},
                          {"VagrantMaps_Caves"})
         self.assertIn("on its Wago page, set as required: Vagrant Maps Data", printed)
+
+    def test_each_bundle_has_its_own_changelog(self):
+        write(self.root / "CHANGELOG-Data.md", "# Data\n\n## 1.3.0\n\n- Data news\n\n## 1.2.3\n\n- Something\n")
+        sent = {}
+        original = release_packs.site_plans
+
+        def catch_notes(config, options, bundle_name, interfaces, dependencies, version, changelog):
+            sent[bundle_name] = (version, changelog)
+            return original(config, options, bundle_name, interfaces, dependencies, version, changelog)
+        release_packs.site_plans = catch_notes
+        self.addCleanup(setattr, release_packs, "site_plans", original)
+        code, printed = self.run_tool()
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(sent["VagrantMapsData"][0], "1.3.0")
+        self.assertIn("- Data news", sent["VagrantMapsData"][1])
+        self.assertEqual(sent["VagrantMapsExtras"][0], "1.2.3")
+        self.assertIn("- Something else", sent["VagrantMapsExtras"][1])
+        self.assertNotIn("Data news", sent["VagrantMapsExtras"][1])
+        self.assertIn("version 1.2.3, notes from CHANGELOG-Extras.md", printed)
+        # The GitHub release takes the newest version of the bundles.
+        self.assertIn("gh release create v1.3.0", printed)
+
+    def test_version_missing_in_a_bundle_changelog_is_refused(self):
+        code, printed = self.run_tool("--no-github", "--version", "1.3.0")
+        self.assertEqual(code, 1)
+        self.assertIn("CHANGELOG-Data.md: no \"## 1.3.0\" section", printed)
 
     def test_pack_without_pictures_is_refused(self):
         (self.root / "VagrantMaps_Climb" / "Media" / "Zone1_0_0.blp").unlink()
@@ -327,7 +356,8 @@ class ConfigRuleTests(FixtureCase):
         for site in ("curseforge", "wago"):
             config["sites"][site]["bundles"]["VagrantMapsExtras"]["folders"].remove("VagrantMaps_Climb")
         config["sites"]["curseforge"]["bundles"]["VagrantMapsClimb"] = {
-            "title": "Climb", "folders": ["VagrantMaps_Climb"], "project_id": None, "slug": "climb",
+            "title": "Climb", "changelog": "CHANGELOG-Extras.md", "folders": ["VagrantMaps_Climb"],
+            "project_id": None, "slug": "climb",
             "requires": ["VagrantMapsData"], "extra_relations": []}
         return config
 
@@ -402,7 +432,8 @@ class RealConfigTests(unittest.TestCase):
 
     def test_dungeon_looks_is_its_own_curseforge_project(self):
         curseforge = self.config["sites"]["curseforge"]["bundles"]
-        self.assertEqual(curseforge["VagrantMapsDungeonLooks"]["folders"], ["VagrantMaps_DungeonLooks"])
+        self.assertEqual(curseforge["VagrantMapsDungeonLooks"]["folders"],
+                         ["VagrantMaps_DungeonLooks", "VagrantMaps_CityLooks"])
         self.assertEqual(curseforge["VagrantMapsDungeonLooks"]["project_id"], "1866161")
         self.assertNotIn("VagrantMaps_DungeonLooks", curseforge["VagrantMapsExtras"]["folders"])
         self.assertIn("VagrantMaps_DungeonLooks", self.config["github"]["folders"])
