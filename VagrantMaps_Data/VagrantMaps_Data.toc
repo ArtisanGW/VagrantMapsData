@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Vagrant Maps Data
-## Notes: The painted walk map of each zone, with its dungeon, fire and cave pins. Needs Vagrant Maps.
+## Notes: The painted Vagrant Map of each zone, with its dungeon, fire and cave pins. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Map

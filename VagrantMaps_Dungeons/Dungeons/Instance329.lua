@@ -1,6 +1,6 @@
 -- Made by DevTools terrain_map/export_dungeons.py; don't edit.
 local _, pack = ...
--- stratholme: its floors in the walk map's zone format (a cell is a picture px, cellSize yards;
+-- stratholme: its floors in the Vagrant Map's zone format (a cell is a picture px, cellSize yards;
 -- flat: per look, the tiles left out, drawn in the look's surround color), and the world boxes
 -- (minX, minY, minZ, maxX, maxY, maxZ) of each floor's building parts: the floor whose box holds the
 -- player is theirs.

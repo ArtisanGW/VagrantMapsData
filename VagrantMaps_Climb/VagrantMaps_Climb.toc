@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Vagrant Maps Climb Paths
-## Notes: The climb path lines over the walk map. Needs Vagrant Maps.
+## Notes: The climb path lines over the Vagrant Map. Needs Vagrant Maps.
 ## Author: Artisan
 ## Version: @project-version@
 ## Category: Map
