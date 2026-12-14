@@ -29,5 +29,8 @@ pack.zones[2548] = {
         { index = 19, row = 4451, column = 2064, size = 128, floorTop = 4482, floorLeft = 2095, floorBottom = 4526, floorRight = 2140, exits = { { row = 4494.5, column = 2111.2, angle = 235.0 }, } },
         { index = 20, row = 3774, column = 3568, size = 128, floorTop = 3808, floorLeft = 3598, floorBottom = 3848, floorRight = 3645, exits = { { row = 3822.5, column = 3633.1, angle = 134.0 }, } },
         { index = 21, row = 3090, column = 4007, size = 256, floorTop = 3122, floorLeft = 4037, floorBottom = 3190, floorRight = 4154, exits = { { row = 3176.0, column = 4137.8, angle = 54.7 }, } },
+        { index = 22, row = 2074, column = 1181, size = 256, floorTop = 2104, floorLeft = 1211, floorBottom = 2279, floorRight = 1394, exits = { { row = 2274.2, column = 1255.2, angle = 308.0 }, } },
+        { index = 23, row = 2247, column = 3046, size = 512, floorTop = 2278, floorLeft = 3078, floorBottom = 2529, floorRight = 3442, exits = { { row = 2291.8, column = 3388.9, angle = 180.0 }, } },
+        { index = 24, row = 1379, column = 4706, size = 512, floorTop = 1409, floorLeft = 4737, floorBottom = 1574, floorRight = 4934, exits = { { row = 1510.6, column = 4931.1, angle = 54.0 }, } },
     },
 }

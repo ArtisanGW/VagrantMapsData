@@ -20,5 +20,9 @@ pack.zones[1446] = {
         { index = 10, row = 3143, column = 5596, size = 512, floorTop = 3172, floorLeft = 5626, floorBottom = 3409, floorRight = 6044, exits = { { row = 3271.0, column = 5813.9, angle = 148.3 }, } },
         { index = 11, row = 2197, column = 5977, size = 128, floorTop = 2228, floorLeft = 6009, floorBottom = 2258, floorRight = 6057, exits = { { row = 2248.9, column = 6044.2, angle = 90.0 }, } },
         { index = 12, row = 2734, column = 6136, size = 256, floorTop = 2764, floorLeft = 6167, floorBottom = 2826, floorRight = 6257, exits = { { row = 2817.2, column = 6243.5, angle = 74.5 }, { row = 2774.9, column = 6181.7, angle = 254.5 }, } },
+        { index = 13, row = 2618, column = 3173, size = 512, floorTop = 2648, floorLeft = 3204, floorBottom = 2886, floorRight = 3365, exits = { { row = 2751.7, column = 3304.4, angle = 21.0 }, { row = 2798.4, column = 3277.6, angle = 111.0 }, } },
+        { index = 14, row = 2848, column = 2998, size = 512, floorTop = 2879, floorLeft = 3029, floorBottom = 3160, floorRight = 3411, exits = { { row = 3090.0, column = 3257.3, angle = 338.0 }, { row = 3131.5, column = 3197.0, angle = 120.5 }, } },
+        { index = 15, row = 3031, column = 4899, size = 2048, floorTop = 3062, floorLeft = 4930, floorBottom = 4092, floorRight = 6148, exits = { { row = 3236.8, column = 5918.5, angle = 281.0 }, } },
+        { index = 16, row = 4140, column = 4857, size = 512, floorTop = 4171, floorLeft = 4887, floorBottom = 4591, floorRight = 5325, exits = { { row = 4287.1, column = 5100.4, angle = 351.0 }, { row = 4385.2, column = 5003.9, angle = 147.0 }, } },
     },
 }
